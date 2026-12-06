@@ -34,7 +34,7 @@ export default function NavigationBar() {
 			<div className="nav-gap"/>
 			
 			<div className="nav-group">
-				<NavLink className={navClass} to="/play">
+				<NavLink className={navClass} to="/latest">
 					<NavigationIcon src={ICONlatest} to="latest" />
 				</NavLink>
 				

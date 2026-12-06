@@ -1,7 +1,7 @@
 import { Link , Route , Routes } from "react-router-dom";
 
 import Home from "./Home.tsx";
-// import Latest from "./Latest.tsx";
+import Latest from "./Latest.tsx";
 import PlayPage from "./PlayPage";
 
 import NavigationBar from "./components/NavigationBar.tsx"
@@ -29,6 +29,7 @@ export default function App() {
 		    <main>
 			    <Routes>
 				    <Route path="/" element={<Home />} />
+				    <Route path="/latest" element={<Latest />} />
 				    <Route path="/play/:id" element={<PlayPage />} />
 				    <Route
 					    path="*"
