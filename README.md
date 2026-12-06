@@ -1,2 +1,2 @@
-# perplexium
-My very own puzzles website
+# PLEXIUM
+My very own puzzles website.

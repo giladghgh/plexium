@@ -52,7 +52,7 @@ export default function Timer( {state,duration,onTogglePause,onExpire}:TimerInfo
 	
 	useEffect(() => {
 		if (running && remaining === 0) onExpire()
-	},[remaining,running,onExpire])
+	},[remaining,running])              // removed onExpire dependency, hopefully doesn't break!
 	
 	
 	return (

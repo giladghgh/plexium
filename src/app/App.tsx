@@ -1,11 +1,10 @@
 import { Link , Route , Routes } from "react-router-dom";
 
-import Home from "./Home";
+import Home from "./Home.tsx";
+import Latest from "./Latest.tsx";
 import PlayPage from "./PlayPage";
 
 import NavigationBar from "./components/NavigationBar.tsx"
-
-import logo from "../media/icon.png";
 
 import "../styles.css";
 
@@ -20,7 +19,7 @@ export default function App() {
 		    <header>
 			    <section className="placard">
 				    <Link to="/" className="sitename">
-					    PERPLEXIUM
+					    PLEXIUM
 				    </Link>
 			    </section>
 			    <section className="navigation">
@@ -36,7 +35,7 @@ export default function App() {
 					    element={
 						    <div>
 							    <h1 className="title">Hmm, I don't know that one.</h1>
-							    <Link to="/" className="back">← Let's go home</Link>.
+							    <Link to="/" className="back">← Let's go home.</Link>
 						    </div>
 					    }
 				    />

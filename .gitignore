@@ -25,4 +25,6 @@ dist-ssr
 
 # Dev files
 scrap/
-perplexium.zip
+plexium.zip
+.zip
+~$*

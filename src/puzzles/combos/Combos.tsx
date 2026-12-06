@@ -164,11 +164,12 @@ function GameCombos({ index , datum , until , delay }:{ index:number , datum:Dat
 			
 			// Illegal move:
 			if (!result.ok) {
-				const a = tiles.find((t) => t.id === held)?.value ?? 0;
-				const b = tiles.find((t) => t.id === id)?.value ?? 0;
-				showToast(explain(result.reason,a,b));
+				const A = tiles.find((t) => t.id === held)?.value ?? 0;
+				const B = tiles.find((t) => t.id === id)?.value ?? 0;
+				showToast(explain(result.reason,A,B));
 				return
 			}
+			
 			const moves = [...progress.log,move];
 			if (result.tiles.some((t) => (t.value === datum.target))) {
 				finish(moves,true);
@@ -242,12 +243,6 @@ function GameCombos({ index , datum , until , delay }:{ index:number , datum:Dat
 			</div>
 			
 			<div className="panel">
-				{toast && (
-					<div key={toast.id} className="toast">
-						{toast.text}
-					</div>
-				)}
-				
 				<form className={style.form}>
 					<fieldset className={style.fieldsetLarge}>
 						{starterTilesLarge.map((tile) => (
@@ -363,6 +358,12 @@ function GameCombos({ index , datum , until , delay }:{ index:number , datum:Dat
 						</li>
 					))}
 				</ul>
+				
+				{toast && (
+					<div key={toast.id} className="toast">
+						{toast.text}
+					</div>
+				)}
 				
 				{progress.fin && (
 					<div className="scorecard">

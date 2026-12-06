@@ -156,6 +156,10 @@ footer {
 	color: var(--muted);
 }
 
+.maths {
+	font-family: "Consolas", monospace;
+}
+
 .line {
 	display: inline;
 	text-decoration: line-through;
@@ -244,7 +248,7 @@ footer {
 	background: rgb(from var(--plaque) r g b / 0.25);
 	border: none;
 	border-radius: 30px;
-	padding: 0.5rem 2rem;
+	padding: 0.5rem 2rem 0.5rem 1.5rem;
 	backdrop-filter: blur(4px);
 }
 
@@ -311,8 +315,12 @@ footer {
 		}
 	}
 	
+	&.selected .nav-icon {                  /* .selected before :hover & :active so clicks still show */
+		background-color: var(--accent);
+	}
+	
 	&:hover .nav-icon {
-		background-color: var(--accent-dark);
+		background-color: var(--accent);
 		transition-duration: 0.1s;
 	}
 	
@@ -320,14 +328,9 @@ footer {
 		background-color: var(--accent-down);
 		transition-duration: 0.1s;
 	}
-	
-	&.selected .nav-icon {
-		background-color: var(--accent);
-	}
 }
 
 .nav-icon {
-	display: inline-block;
 	background-color: var(--muted);
 	mask: var(--icon) center / contain no-repeat;
 	width: 1.5rem;
@@ -469,8 +472,8 @@ footer {
 	cursor: pointer;
 	
 	& img {
-		width: 0.5rem;
-		height: 0.5rem;
+		width: 0.75rem;
+		height: 0.75rem;
 		padding: 0;
 		object-fit: contain;
 	}

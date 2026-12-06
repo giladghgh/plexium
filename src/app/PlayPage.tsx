@@ -17,7 +17,7 @@ export default function PlayPage() {
 		return (
 			<div>
 				<h1>Hmm, that puzzle doesn't seem to exist.</h1>
-				<Link to="/" className="back">← Let's go home</Link>.
+				<Link to="/" className="back">← Let's go home.</Link>
 			</div>
 		)
 	}
@@ -27,7 +27,7 @@ export default function PlayPage() {
 		<section>
 			<h1 className="gamename">{puzzle.title}</h1>
 			<Link to="/" className="back">
-				← All puzzles
+				← Latest puzzles
 			</Link>
 			<Suspense fallback={<p className="tarry">Fetching...</p>}>
 				<Component />
