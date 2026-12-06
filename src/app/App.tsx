@@ -1,7 +1,7 @@
 import { Link , Route , Routes } from "react-router-dom";
 
 import Home from "./Home.tsx";
-import Latest from "./Latest.tsx";
+// import Latest from "./Latest.tsx";
 import PlayPage from "./PlayPage";
 
 import NavigationBar from "./components/NavigationBar.tsx"

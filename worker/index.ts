@@ -74,7 +74,7 @@ function fetchPuzzle( request:Request , puzzle:string , actions:string ):Respons
 			break;
 		}
 		
-		case "POST": {                              // left here as template for posterity
+		case "POST": {                              // template for posterity
 			switch (puzzle) {
 				case "decypher": {
 					switch (actions) {
