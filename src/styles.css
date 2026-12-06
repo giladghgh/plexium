@@ -316,25 +316,44 @@ footer {
 	}
 	
 	&.selected .nav-icon {                  /* .selected before :hover & :active so clicks still show */
-		background-color: var(--accent);
+		&::before { background-color: rgb(from var(--accent) r g b / 0.3); }
+		&::after  { background-color: var(--accent); }
 	}
 	
-	&:hover .nav-icon {
+	&:hover .nav-icon::after {
 		background-color: var(--accent);
 		transition-duration: 0.1s;
 	}
 	
-	&:active .nav-icon {
+	&:active .nav-icon::after {
 		background-color: var(--accent-down);
 		transition-duration: 0.1s;
 	}
 }
 
 .nav-icon {
-	background-color: var(--muted);
-	mask: var(--icon) center / contain no-repeat;
+	position: relative;
 	width: 1.5rem;
 	height: 1.5rem;
+	
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		mask: center / contain no-repeat;
+	}
+	
+	&::before {                                 /* fill draws first */
+		mask-image: var(--icon-fill);
+		background-color: transparent;
+	}
+	
+	&::after {                                  /* lines draw next */
+		mask-image: var(--icon);
+		background-color: var(--muted);
+	}
+	
 }
 
 

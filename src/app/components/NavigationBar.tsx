@@ -3,18 +3,25 @@ import { NavLink } from "react-router-dom";
 
 import ICONhome from "../../media/links/home.png";
 import ICONlatest from "../../media/links/latest.png";
+import ICONlatestFill from "../../media/links/latest-fill.png";
 import ICONall from "../../media/links/all.png";
+import ICONallFill from "../../media/links/all-fill.png";
 import ICONguidance from "../../media/links/guidance.png";
+import ICONguidanceFill from "../../media/links/guidance-fill.png";
 import ICONabout from "../../media/links/about.png";
+import ICONaboutFill from "../../media/links/about-fill.png";
 
 
 
 
 
-const NavigationIcon = ({ src , to="" }:{ src:string , to?:string }) => (
+const NavigationIcon = ({ src , fill , to="" }:{ src:string , fill?:string , to?:string }) => (
 	<span
 		className={`nav-icon ${to}`}
-		style={{ "--icon": `url(${src})` } as CSSProperties}
+		style={{
+			"--icon": `url(${src})`,
+			"--icon-fill": `url(${fill ?? src})`,
+		} as CSSProperties}
 	/>
 );
 
@@ -35,19 +42,19 @@ export default function NavigationBar() {
 			
 			<div className="nav-group">
 				<NavLink className={navClass} to="/latest">
-					<NavigationIcon src={ICONlatest} to="latest" />
+					<NavigationIcon src={ICONlatest} fill={ICONlatestFill} to="latest" />
 				</NavLink>
 				
 				<NavLink className={navClass} to="/all">
-					<NavigationIcon src={ICONall} to="all" />
+					<NavigationIcon src={ICONall} fill={ICONallFill} to="all" />
 				</NavLink>
 				
 				<NavLink className={navClass} to="/guidance">
-					<NavigationIcon src={ICONguidance} to="guidance" />
+					<NavigationIcon src={ICONguidance} fill={ICONguidanceFill} to="guidance" />
 				</NavLink>
 				
 				<NavLink className={navClass} to="/about">
-					<NavigationIcon src={ICONabout} to="about" />
+					<NavigationIcon src={ICONabout} fill={ICONaboutFill} to="about" />
 				</NavLink>
 			</div>
 
