@@ -15,11 +15,11 @@ import {
 	startTimer , stopTimer , togglePause , timeUsed ,
 } from "../.common/TimerLogic.ts";
 
-import useLocalStorage from "../.common/storage.ts";
+import useProgress from "../.common/progress.ts";
+
+import GameWrapper , { type GameProps } from "../.common/GameWrapper.tsx";
 
 import useToast from "../.common/useToast.tsx";
-
-import GameWrapper from "../.common/GameWrapper.tsx";
 
 const icons = import.meta.glob<string>("../../media/controllers/*.png", { eager:true , import:"default" });
 const ICONS = Object.fromEntries(
@@ -45,18 +45,20 @@ interface Datum {
 	target: number
 }
 
-/** Wrapper enables asynchronicity, e.g. game only renders when data exists. **/
-export default function Decypher() {
+
+export default function Combos() {
 	return <GameWrapper path="/api/puzzle/combos" Game={GameCombos} />
 }
 
 
-function GameCombos({ index , datum , until , delay }:{ index:number , datum:Datum , until:number , delay:number }) {
+function GameCombos({ index , datum , until , delay , restored }:GameProps<Datum>) {
 	// INITIATES
+	const fresh:Progress = { index , timer:initialTimerState , log:[] , fin:false , win:false };
+
 	const [held,setHeld] = useState<number|null>(null);
 	const [oprt,setOprt] = useState<Operator|null>(null);
 	
-	const [saved,setSaved] = useLocalStorage<Progress>("combos:progress",{index,timer:initialTimerState,log:[],fin:false,win:false})
+	const [saved,setSaved] = useProgress<Progress>("decypher",restored,fresh);
 	const progress:Progress = (saved.index === index)
 		? saved
 		: {index,timer:initialTimerState,log:[],fin:false,win:false}

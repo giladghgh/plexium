@@ -1,10 +1,19 @@
 {
-  "name": "plexium",
-  "compatibility_date": "2026-11-16",
-  "main": "./worker/index.ts",
-  "assets": {
-    "not_found_handling": "single-page-application",	// replaces _redirects file
-    "run_worker_first": ["/api/*"]                  	// /api/... goes to backend
-  },
-  "workers_dev": false									// turns off plexium.<subdomain>.workers.dev
+	"name": "plexium",
+	"compatibility_date": "2026-11-16",
+	"main": "./worker/index.ts",
+	"assets": {
+		"not_found_handling": "single-page-application", // replaces _redirects file
+		"run_worker_first": [
+			"/api/*"
+		] // /api/... goes to backend
+	},
+	"workers_dev": false,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "plexium",
+			"database_id": "ce3e668b-8c35-493c-8c8d-4289dd1e1c38"
+		}
+	] // turns off plexium.<subdomain>.workers.dev
 }

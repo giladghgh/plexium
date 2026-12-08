@@ -14,9 +14,9 @@ import {
 	startTimer , stopTimer , togglePause , timeUsed ,
 } from "../.common/TimerLogic.ts";
 
-import useLocalStorage from "../.common/storage.ts";
+import useProgress from "../.common/progress.ts";
 
-import GameWrapper from "../.common/GameWrapper.tsx";
+import GameWrapper , { type GameProps } from "../.common/GameWrapper.tsx";
 
 import ICONsubmit from "../../media/controllers/submit-space.png";
 import ICONsubmit_disabled from "../../media/controllers/submit-dimgrey.png";
@@ -42,16 +42,17 @@ interface Datum {
 }
 
 
-/** Wrapper enables asynchronicity, e.g. game only renders when data exists. **/
 export default function Decypher() {
 	return <GameWrapper path="/api/puzzle/decypher" Game={GameDecypher} />
 }
 
 
-function GameDecypher({ index , datum , until , delay }:{ index:number , datum:Datum , until:number , delay:number }) {
+function GameDecypher({ index , datum , until , delay , restored }:GameProps<Datum>) {
 	// INITIATES
+	const fresh:Progress = { index , timer:initialTimerState , log:[] , fin:false , win:false };
+	
 	const [input,setInput] = useState("");
-	const [saved,setSaved] = useLocalStorage<Progress>("decypher:progress",{index,timer:initialTimerState,log:[],fin:false,win:false})
+	const [saved,setSaved] = useProgress<Progress>("decypher",restored,fresh);
 	
 	const progress:Progress = (saved.index === index)
 		? saved
