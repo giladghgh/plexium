@@ -9,7 +9,7 @@ import { type PuzzleDefinition } from "../types";
 export const combos:PuzzleDefinition = {
 	id: "combos",
 	title: "Combos",
-	subtitle: "Reach the target number by combining the starter numbers.",
+	brief: "Reach the target number by combining the starter numbers.",
 	frequency: "weekly",
 	Component: lazy(() => import("./Combos.tsx")),
 }

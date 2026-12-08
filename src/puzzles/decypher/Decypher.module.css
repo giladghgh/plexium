@@ -4,7 +4,7 @@
 	background: var(--plaque);
 	font-family: Consolas, monospace;
 	letter-spacing: 0.5rem;
-	font-size: 1.35rem;
+	font-size: 1.5rem;
 	text-transform: uppercase;
 	border: var(--border-plaque);
 	border-radius: 15px;
@@ -20,7 +20,7 @@
 }
 
 .input {
-	color: whitesmoke;
+	color: var(--fg);
 	background: var(--card);
 	border: var(--border);
 	border-radius: 15px;
@@ -30,7 +30,7 @@
 	letter-spacing: 0.5rem;
 	padding: 1rem;
 	width: 100%;
-	caret-color: whitesmoke;
+	caret-color: var(--fg);
 	
 	&:focus {
 		outline: none;

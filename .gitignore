@@ -25,6 +25,7 @@ dist-ssr
 
 # Dev files
 scrap/
-plexium.zip
-.zip
+*.zip
 ~$*
+.wrangler/
+.idea/

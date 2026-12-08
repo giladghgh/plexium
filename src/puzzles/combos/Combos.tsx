@@ -21,9 +21,10 @@ import useToast from "../.common/useToast.tsx";
 
 import GameWrapper from "../.common/GameWrapper.tsx";
 
-import ICONundo from "../../media/controllers/undo.png";
-import ICONclear from "../../media/controllers/clear.png";
-import ICONsubmit from "../../media/controllers/submit.png";
+const icons = import.meta.glob<string>("../../media/controllers/*.png", { eager:true , import:"default" });
+const ICONS = Object.fromEntries(
+	Object.entries(icons).map(([path,url]) => [path.split("/").pop()!.replace(".png",""), url])
+);
 
 import style from "./Combos.module.css";
 
@@ -215,7 +216,7 @@ function GameCombos({ index , datum , until , delay }:{ index:number , datum:Dat
 							onClick={undo}
 							disabled={progress.fin || progress.log.length === 0}
 						>
-							<img src={ICONundo}/>
+							<img src={ICONS["undo"]}/>
 						</button>
 						<span className="tooltip">Undo</span>
 					</div>
@@ -225,7 +226,7 @@ function GameCombos({ index , datum , until , delay }:{ index:number , datum:Dat
 							onClick={clear}
 							disabled={progress.fin || progress.log.length === 0}
 						>
-							<img src={ICONclear}/>
+							<img src={ICONS["clear"]}/>
 						</button>
 						<span className="tooltip">Clear</span>
 					</div>
@@ -235,7 +236,7 @@ function GameCombos({ index , datum , until , delay }:{ index:number , datum:Dat
 							onClick={submit}
 							disabled={progress.fin}
 						>
-							<img src={ICONsubmit}/>
+							<img src={ICONS["submit"]}/>
 						</button>
 						<span className="tooltip">Submit</span>
 					</div>

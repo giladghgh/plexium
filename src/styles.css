@@ -36,9 +36,7 @@
 
 
 
-/*****************/
-
-
+/**************** BASE: */
 
 * {
 	box-sizing: border-box;
@@ -73,16 +71,9 @@ body {
 	min-height: 100vh;
 }
 
-
-
-/*****************/
-
-
-
 header,
 main,
 footer {
-	/*padding: 1rem;*/
 	margin: 0 auto;
 }
 
@@ -113,11 +104,31 @@ footer {
 	max-width: 640px;
 }
 
+section {
+	padding: 1rem 0 0;
+	
+	& > .section-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		border-bottom: var(--border);
+		
+		& > h3 {
+			margin: 0.5rem 0;
+		}
+	}
+	
+	& > .section-grid {
+		display: grid;
+		grid-gap: 1rem;
+		grid-template-columns: 1fr 1fr;
+		padding: 1rem;
+	}
+}
 
 
-/*****************/
 
-
+/**************** STRUCTURE: */
 
 .label,
 .board,
@@ -148,16 +159,29 @@ footer {
 
 
 
-/*****************/
+/**************** MOTIFS: */
 
+.title {
+	margin: 0;
+	padding: 1.5rem 0 1rem;
+}
 
+.subtitle {
+	color: var(--muted);
+	letter-spacing: 0.03rem;
+	padding: 1rem 0 0;
+}
+
+.gap-1 {
+	height: 1rem;
+}
+
+.gap-2 {
+	height: 2rem;
+}
 
 .mute {
 	color: var(--muted);
-}
-
-.maths {
-	font-family: "Consolas", monospace;
 }
 
 .line {
@@ -170,8 +194,9 @@ footer {
 	font-weight: bold;
 }
 
-.back {
+.link {
 	color: var(--muted);
+	font-size: 0.9rem;
 	text-decoration: none;
 	
 	&:hover {
@@ -179,7 +204,7 @@ footer {
 	}
 	
 	&:active {
-		color: whitesmoke;
+		color: var(--fg);
 	}
 }
 
@@ -216,13 +241,7 @@ footer {
 
 
 
-/*****************/
-
-
-
-.placard {
-	margin: 1rem 0 0;
-}
+/**************** COMPONENTS: */
 
 .logo {
 	height: 1.1rem;
@@ -232,12 +251,8 @@ footer {
 	color: var(--accent);
 	font-size: 1.5rem;
 	font-weight: 800;
-	letter-spacing: -0.025em;
+	letter-spacing: -0.02rem;
 	text-decoration: none;
-}
-
-.navigation {
-	padding: 1rem;
 }
 
 .nav-bar {
@@ -270,54 +285,22 @@ footer {
 	border: none;
 	border-radius: 999px;
 	font-family: "Segoe UI", sans-serif;
+	font-size: 0.8rem;
 	font-weight: 600;
 	letter-spacing: 0.03rem;
 	padding: 0.5rem;
 	text-decoration: none;
 	cursor: pointer;
 	
-	&.signin,
-	&.register {
-		padding: 0.35rem 0.75rem;
-		
-		&:hover {
-			transition-duration: 0.1s;
-		}
-		
-		&:active {
-			transition-duration: 0.1s;
-		}
-	}
-	
-	&.signin {
-		color: var(--accent);
-		
-		&:hover {
-			color: var(--accent-dark);
-		}
-		
-		&:active {
-			color: var(--accent-down);
-		}
-	}
-	
-	&.register {
-		color: whitesmoke;
-		background: var(--accent-up);
-		
-		&:hover {
-			background: var(--accent-dark);
-		}
-		
-		&:active {
-			color: var(--accent-dark);
-			background: var(--accent-down);
-		}
-	}
-	
 	&.selected .nav-icon {                  /* .selected before :hover & :active so clicks still show */
-		&::before { background-color: rgb(from var(--accent) r g b / 0.3); }
-		&::after  { background-color: var(--accent); }
+		&::before {
+			background-color: rgb(from var(--accent) r g b / 0.3);
+			transition-duration: 0.3s;
+		}
+		
+		&::after  {
+			background-color: var(--accent);
+		}
 	}
 	
 	&:hover .nav-icon::after {
@@ -356,30 +339,122 @@ footer {
 	
 }
 
+.buttons {
+	display: flex;
+	justify-content: center;
+	gap: 2rem;
+	padding: 2rem 0 0;
+	
+	& > .button {
+		font-weight: 600;
+		letter-spacing: 0.03rem;
+		padding: 0.75rem 1.5rem;
+	}
+}
+
+.button {
+	color: var(--fg);
+	background: var(--accent-up);
+	border: 1px solid transparent;
+	border-radius: 999px;
+	padding: 0.35rem 0.75rem;
+	text-decoration: none;
+	
+	&:hover {
+		background: var(--accent-dark);
+		transition-duration: 0.1s;
+	}
+	
+	&:active {
+		color: var(--accent-dark);
+		background: var(--accent-down);
+		transition-duration: 0.1s;
+	}
+	
+	&.bare {
+		color: var(--accent);
+		background: none;
+		
+		&:hover {
+			color: var(--accent-dark);
+		}
+		
+		&:active {
+			color: var(--accent-down);
+		}
+	}
+	
+	&.bald {
+		color: var(--fg);
+		background: none;
+		border-color: var(--border-colour);
+		
+		&:hover {
+			border-color: var(--accent);
+		}
+		
+		&:active {
+			color: var(--accent-light);
+			background: rgb(from var(--accent-dark) r g b / 0.25);
+		}
+	}
+
+}
 
 
-/*****************/
 
 
+/**************** BASE: */
 
-.title,
-.gamename {
-	margin: 0.5rem auto 1rem;
+.hero {
+	text-align: center;
+	padding: 5rem 0 1rem;
+	
+	& > .title {
+		font-size: 3rem;
+		font-weight: 800;
+		letter-spacing: -0.05rem;
+		line-height: 2.5rem;
+		padding: 0 0 1rem;
+		
+		& .accent {
+			display: inline;
+			color: var(--accent);
+		}
+	}
+}
+
+.eyebrow {
+	color: var(--accent-down);
+	font-size: 0.8rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.1rem;
+	margin: 0 0 1rem;
 }
 
 .puzzlecards {
 	display: grid;
 	gap: 1rem;
-	margin-top: 2.5rem;
 }
 
 .puzzlecard {
+	color: var(--fg);
 	background: var(--card);
 	border: var(--border);
 	border-radius: 15px;
-	color: inherit;
-	padding: 1rem;
+	padding: 1rem 1.5rem;
 	text-decoration: none;
+	
+	& h2 {
+		margin: 0.25rem 0;
+		font-size: 1.25rem;
+	}
+	
+	& p {
+		margin: 0.25rem 0;
+		color: var(--muted);
+	}
 	
 	&:hover {
 		border-color: var(--accent);
@@ -395,23 +470,38 @@ footer {
 	}
 }
 
-.puzzlecard h2 {
-	margin: 0.25rem 0;
-	font-size: 1.25rem;
+.puzzlepotential {
+	color: var(--fg);
+	background: var(--card);
+	border: var(--border);
+	border-radius: 15px;
+	padding: 1rem 1.5rem;
+	text-decoration: none;
+	cursor: default;
+	
+	& h2 {
+		margin: 0.25rem 0;
+		font-size: 1.25rem;
+	}
+	
+	& p {
+		margin: 0.25rem 0;
+		color: var(--muted);
+	}
+	
+	&:hover {
+		border-color: rgb(from dimgrey r g b / 0.75);
+		transition-duration: 0.15s;
+	}
 }
 
-.puzzlecard p {
-	margin: 0.25rem 0;
-	color: var(--muted);
-}
-
-.badge {
+.sticker {
 	display: inline-block;
 	color: var(--accent-fg);
 	font-size: 0.75rem;
 	font-weight: 700;
 	text-transform: uppercase;
-	letter-spacing: 0.05em;
+	letter-spacing: 0.03rem;
 	margin: 0.5rem 0;
 	border-radius: 999px;
 	padding: 0.25rem 0.5rem;
@@ -425,11 +515,50 @@ footer {
 	}
 	
 	&.d {
-		background: #a6687a;
+		background: #83c3c3;
 	}
 	
 	&.old {
 		background: dimgrey;
+	}
+}
+
+.get-started {
+	display: grid;
+	gap: 1.5rem;
+	padding: 0 1rem;
+	list-style: none;
+	
+	& li {
+		display: grid;
+		grid-template-columns: 2.25rem 1fr;
+		column-gap: 1rem;
+		counter-increment: step;
+		
+		&::before {
+			content: counter(step);
+			grid-row: span 2;
+			align-self: center;
+			display: grid;
+			place-items: center;
+			color: var(--accent-light);
+			background: rgb(from var(--accent-dark) r g b / 0.25);
+			border: 1px solid var(--accent-dark);
+			border-radius: 999px;
+			font-weight: 700;
+			width: 2rem;
+			height: 2rem;
+		}
+	}
+	
+	& h3 {
+		font-size: 1rem;
+		margin: 0;
+		padding: 0.1rem 0 0.15rem;
+	}
+	
+	& p {
+		margin: 0;
 	}
 }
 
@@ -440,6 +569,10 @@ footer {
 	border-radius: 15px;
 	padding: 0.25rem 1.25rem;
 }
+
+
+
+/**************** CONTROLS: */
 
 .remainders {
 	display: flex;
@@ -491,8 +624,8 @@ footer {
 	cursor: pointer;
 	
 	& img {
-		width: 0.75rem;
-		height: 0.75rem;
+		width: 0.65rem;
+		height: 0.65rem;
 		padding: 0;
 		object-fit: contain;
 	}
@@ -514,7 +647,7 @@ footer {
 
 
 
-/*****************/
+/**************** EPHEMERALS : */
 
 
 
@@ -531,7 +664,7 @@ footer {
 	visibility: hidden;
 	position: absolute;
 	z-index: 1;
-	color: whitesmoke;
+	color: var(--fg);
 	background: black;
 	text-align: center;
 	font-size: 0.8rem;
@@ -565,4 +698,3 @@ footer {
 	85%  { opacity: 1; }
 	100% { opacity: 0; }
 }
-

@@ -1,21 +1,16 @@
-import type { CSSProperties } from "react";
-import { NavLink } from "react-router-dom";
+import { type CSSProperties } from "react";
+import {Link, NavLink} from "react-router-dom";
 
-import ICONhome from "../../media/links/home.png";
-import ICONlatest from "../../media/links/latest.png";
-import ICONlatestFill from "../../media/links/latest-fill.png";
-import ICONall from "../../media/links/all.png";
-import ICONallFill from "../../media/links/all-fill.png";
-import ICONguidance from "../../media/links/guidance.png";
-import ICONguidanceFill from "../../media/links/guidance-fill.png";
-import ICONabout from "../../media/links/about.png";
-import ICONaboutFill from "../../media/links/about-fill.png";
+const icons = import.meta.glob<string>("../../media/links/*.png", { eager:true , import:"default" });
+const ICONS = Object.fromEntries(
+	Object.entries(icons).map(([path,url]) => [path.split("/").pop()!.replace(".png",""), url])
+);
 
 
 
 
 
-const NavigationIcon = ({ src , fill , to="" }:{ src:string , fill?:string , to?:string }) => (
+const NavIcon = ({ src , fill , to="" }:{ src:string , fill?:string , to?:string }) => (
 	<span
 		className={`nav-icon ${to}`}
 		style={{
@@ -34,7 +29,7 @@ export default function NavigationBar() {
 		<div className="nav-bar">
 			<div className="nav-group">
 				<NavLink className={navClass} to="/" end>
-					<NavigationIcon src={ICONhome} to="home" />
+					<NavIcon src={ICONS["home"]} to="home" />
 				</NavLink>
 			</div>
 			
@@ -42,36 +37,32 @@ export default function NavigationBar() {
 			
 			<div className="nav-group">
 				<NavLink className={navClass} to="/latest">
-					<NavigationIcon src={ICONlatest} fill={ICONlatestFill} to="latest" />
+					<NavIcon src={ICONS["latest"]} fill={ICONS["latest-fill"]} to="latest" />
 				</NavLink>
 				
 				<NavLink className={navClass} to="/all">
-					<NavigationIcon src={ICONall} fill={ICONallFill} to="all" />
+					<NavIcon src={ICONS["all"]} fill={ICONS["all-fill"]} to="all" />
 				</NavLink>
 				
 				<NavLink className={navClass} to="/guidance">
-					<NavigationIcon src={ICONguidance} fill={ICONguidanceFill} to="guidance" />
+					<NavIcon src={ICONS["guidance"]} fill={ICONS["guidance-fill"]} to="guidance" />
 				</NavLink>
 				
 				<NavLink className={navClass} to="/about">
-					<NavigationIcon src={ICONabout} fill={ICONaboutFill} to="about" />
+					<NavIcon src={ICONS["about"]} fill={ICONS["about-fill"]} to="about" />
 				</NavLink>
 			</div>
 
 			<div className="nav-gap"/>
 			
 			<div className="nav-group">
-				<button
-					className="nav-item signin"
-					// onClick={}
-				>Sign In
-				</button>
+				<Link to="/signin" className="nav-item button bare">
+					Sign In
+				</Link>
 				
-				<button
-					className="nav-item register"
-					// onClick={}
-				>Register
-				</button>
+				<Link to="/register" className="nav-item button">
+					Register
+				</Link>
 			</div>
 		</div>
 	)

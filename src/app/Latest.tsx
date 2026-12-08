@@ -8,12 +8,14 @@ import { puzzles } from "../puzzles/registry";
 export default function Latest() {
 	return (
 		<>
-			<h1 className="title">
-				Latest puzzles
-			</h1>
-			<p className="mute">
-				Pfft, good luck...
-			</p>
+			<section>
+				<h1 className="title">
+					Latest puzzles
+				</h1>
+				<p className="mute">
+					Pfft, good luck...
+				</p>
+			</section>
 			
 			<section className="puzzlecards">
 				{puzzles.map((p,i) => (

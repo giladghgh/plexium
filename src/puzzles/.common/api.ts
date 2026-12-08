@@ -43,10 +43,10 @@ export function useAPI<T extends { now:number }>( path:string ) {
 
 /**
  *  Enforces auto-fetching when new puzzle iteration is released.
- *  So I schedule a refetch with setTimeout(), but its waiting time is capped at ~25 days (ms stored in 32-bit int).
+ *  So I schedule a refetch with setTimeout(), but its waiting time is capped at ~25 days (ms stored as 32-bit int).
  *  If timeout can't outlast iteration release (i.e. for monthly games), it awaits timeout then adds 25 days again.
 **/
-export function scheduleRefetch( until:number|null , delay:number , refetch:() => void ) {
+export function useRefetch( until:number|null , delay:number , refetch:() => void ) {
 	useEffect(() => {
 		if (until === null) return
 		

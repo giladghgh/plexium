@@ -1,6 +1,6 @@
 import { type ComponentType } from "react";
 
-import { useAPI , scheduleRefetch } from "./api.ts";
+import { useAPI , useRefetch } from "./api.ts";
 
 
 
@@ -13,7 +13,7 @@ export interface GameProps<D> { index:number ; datum:D ; until:number ; delay:nu
 export default function GameWrapper<D>({ path , Game }:{ path:string ; Game:ComponentType<GameProps<D>> }) {
 	const api = useAPI<Payload<D>>(path);
 	
-	scheduleRefetch(
+	useRefetch(
 		api.status === "ready" ? api.data.until : null,
 		api.status === "ready" ? api.delay : 0,
 		api.refetch

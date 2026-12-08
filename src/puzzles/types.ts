@@ -10,7 +10,7 @@ export interface PuzzleDefinition {
 	/** URL-safe id, used in the route and storage keys. */
 	id: string
 	title: string
-	subtitle: string
+	brief: string
 	frequency: Frequency
 	Component: ComponentType
 }

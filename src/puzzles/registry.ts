@@ -9,7 +9,7 @@ import { type PuzzleDefinition } from "./types";
 
 
 
-export const puzzles: PuzzleDefinition[] = [
+export const puzzles:PuzzleDefinition[] = [
 	decypher
 	,combos
 	// ,letterstorm

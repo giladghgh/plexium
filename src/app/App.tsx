@@ -34,10 +34,10 @@ export default function App() {
 				    <Route
 					    path="*"
 					    element={
-						    <div>
+						    <section>
 							    <h1 className="title">Hmm, I don't know that one.</h1>
-							    <Link to="/" className="back">← Let's go home.</Link>
-						    </div>
+							    <Link to="/" className="link">← Let's go home.</Link>
+						    </section>
 					    }
 				    />
 			    </Routes>
