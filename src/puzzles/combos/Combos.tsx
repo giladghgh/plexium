@@ -51,17 +51,17 @@ export default function Combos() {
 }
 
 
-function GameCombos({ index , datum , until , delay , restored }:GameProps<Datum>) {
+function GameCombos({ index , datum , until , delay , found }:GameProps<Datum>) {
 	// INITIATES
 	const fresh:Progress = { index , timer:initialTimerState , log:[] , fin:false , win:false };
 
 	const [held,setHeld] = useState<number|null>(null);
 	const [oprt,setOprt] = useState<Operator|null>(null);
 	
-	const [saved,setSaved] = useProgress<Progress>("decypher",restored,fresh);
+	const [saved,setSaved] = useProgress<Progress>("combos",found,fresh);
 	const progress:Progress = (saved.index === index)
 		? saved
-		: {index,timer:initialTimerState,log:[],fin:false,win:false}
+		: fresh
 	;
 	
 	const [toast,showToast] = useToast();
@@ -75,8 +75,8 @@ function GameCombos({ index , datum , until , delay , restored }:GameProps<Datum
 	const { tiles , steps } = reform(datum.starters,progress.log);
 	
 	const starterTiles:Tile[] = datum.starters.map(toTile);
-	const starterTilesLarge = starterTiles.filter(s => s.value>10).toSorted();
-	const starterTilesSmall = starterTiles.filter(s => s.value<=10).toSorted();
+	const starterTilesLarge = starterTiles.filter(s => s.value>10);
+	const starterTilesSmall = starterTiles.filter(s => s.value<=10);
 	const bufferTiles:Tile[] = tiles.filter((t) => (t.id >= datum.starters.length));
 	
 	const heldTile = tiles.find((t) => held===t.id);

@@ -117,8 +117,8 @@ async function fetchPuzzle( request:Request , env:Env , player:Player , puzzle:s
 	
 	// GET /api/puzzle/<id>             →  current puzzle, read this player's saved progress
 	if (request.method === "GET" && !action) {
-		const restored = await loadProgress(env,player.id,puzzle,C.index);
-		return reply({ ...C , datum:pick(P.list,C.index) , restored })
+		const found = await loadProgress(env,player.id,puzzle,C.index);
+		return reply({ ...C , datum:pick(P.list,C.index) , found })
 	}
 	
 	// POST /api/puzzle/<id>/progress   →  save this player's progress

@@ -47,16 +47,16 @@ export default function Decypher() {
 }
 
 
-function GameDecypher({ index , datum , until , delay , restored }:GameProps<Datum>) {
+function GameDecypher({ index , datum , until , delay , found }:GameProps<Datum>) {
 	// INITIATES
 	const fresh:Progress = { index , timer:initialTimerState , log:[] , fin:false , win:false };
 	
 	const [input,setInput] = useState("");
-	const [saved,setSaved] = useProgress<Progress>("decypher",restored,fresh);
+	const [saved,setSaved] = useProgress<Progress>("decypher",found,fresh);
 	
 	const progress:Progress = (saved.index === index)
 		? saved
-		: {index,timer:initialTimerState,log:[],fin:false,win:false}
+		: fresh
 	;
 	
 	const guesses_remaining = MAX_GUESSES - progress.log.length;

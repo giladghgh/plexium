@@ -1,6 +1,5 @@
 const LAUNCH_DATE = "2026-11-16";
 const MS_PER_DAY = 86_400_000;
-const MS_PER_MONTH = 2_628_000_000;
 
 
 /** Today's date in UTC **/
@@ -24,7 +23,7 @@ function daysBetween( dateA:string , dateB:string ):number {
 /** Convert date to serial months **/
 function serialMonths( date:string ):number {
 	const [y,m,d] = date.split("-").map(Number);
-	return Math.floor(Date.UTC(y,m-1,d) / MS_PER_MONTH)
+	return y*12 + (m-1) - (d < 2 ? 1 : 0)
 }
 
 /** Number of (full) months between two dates */

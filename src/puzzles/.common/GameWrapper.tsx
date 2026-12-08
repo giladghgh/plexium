@@ -6,8 +6,8 @@ import { useAPI , useRefetch } from "./api.ts";
 
 
 
-export interface Payload<D> { index:number ; now:number ; until:number ; datum:D ; restored:unknown }
-export interface GameProps<D> { index:number ; datum:D ; until:number ; delay:number ; restored:unknown }
+export interface Payload<D> { index:number ; now:number ; until:number ; datum:D ; found:unknown }
+export interface GameProps<D> { index:number ; datum:D ; until:number ; delay:number ; found:unknown }
 
 
 export default function GameWrapper<D>({ path , Game }:{ path:string ; Game:ComponentType<GameProps<D>> }) {
@@ -30,7 +30,7 @@ export default function GameWrapper<D>({ path , Game }:{ path:string ; Game:Comp
 				datum={api.data.datum}
 				until={api.data.until}
 				delay={api.delay}
-				restored={api.data.restored}
+				found={api.data.found}
 			/>
 	}
 }
