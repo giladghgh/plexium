@@ -26,7 +26,7 @@ export function toTile( value:number , id:number ):Tile {
 }
 
 /* Determine bracketing for an expression when adding an operator to the left/right of it */
-export function toBracket( tile:Tile , side:"left"|"right" , op:Operator ):string {
+export function toBracket( tile:Pick<Tile,"expr"|"prec"> , side:"left"|"right" , op:Operator ):string {
 	const p = PREC[op];
 	return (
 		tile.prec < p || (                              // new operator binds more loosely
@@ -102,39 +102,80 @@ export function reform( starters:number[] , moves:Move[] ) {
 	return {tiles,steps}
 }
 
-export function solve( target:number , starters:number[] ):Solution {
-	let best:Solution = { value:starters[0] , expr:String(starters[0]) , steps:[] };
+/** One way to make a value: either a starter, or two smaller ways joined by an operator. **/
+interface Made { value:number ; prec:number ; parts?:{ hi:Made ; op:Operator ; lo:Made } }
+
+/** Number of starters in a group (the group is a bitmask: bit i set = starter i is in it). **/
+function sizeOf( group:number ):number {
+	let n = 0;
+	for ( ; group ; group &= group-1 ) n++;
+	return n
+}
+
+/** Writes out a way of making a value: its expression, and its steps in an order they can be played. **/
+function describe( m:Made ):{ expr:string ; steps:string[] } {
+	if (!m.parts) return { expr:String(m.value) , steps:[] }
 	
-	function search( tiles:Tile[] , steps:string[] ) {
-		for (const t of tiles) {
-			if (Math.abs(t.value - target) < Math.abs(best.value - target)) {
-				best = { value:t.value , expr:t.expr , steps }
-			}
-		}
-		if (best.value === target) return
+	const { hi , op , lo } = m.parts;
+	const H = describe(hi);
+	const L = describe(lo);
+	return {
+		expr: `${toBracket({ expr:H.expr , prec:hi.prec },"left",op)} ${op} ${toBracket({ expr:L.expr , prec:lo.prec },"right",op)}`,
+		steps: [ ...H.steps , ...L.steps , `${hi.value} ${op} ${lo.value} = ${m.value}` ],
+	}
+}
+
+/**
+ *  Finds the shortest way to reach the target, or the closest value if it can't be reached.
+ *
+ *  Works out every value each group of starters can make, smallest groups first.
+ *  A group's values come from splitting it into two smaller groups and joining one value from each,
+ *  so every step in an answer uses a starter or an earlier step's result: no spare steps.
+ *  Using k starters always takes k-1 steps, so the first group to reach the target gives the fewest steps.
+ **/
+export function solve( target:number , starters:number[] ):Solution {
+	const full = (1 << starters.length) - 1;
+	const made:Map<number,Made>[] = Array.from({ length:full+1 } , () => new Map());     // made[group]: value → one way to make it
+	
+	const groups = Array.from({ length:full } , (_,i) => i+1)
+		.sort((a,b) => sizeOf(a) - sizeOf(b));
+	
+	let best:Made|null = null;
+	
+	for (const group of groups) {
+		const here = made[group];
 		
-		const nid = starters.length + steps.length;      // unique within this branch
-		for ( let i=0 ; i<tiles.length ; i++ ) {
-			for ( let j=i+1 ; j<tiles.length ; j++ ) {
-				const [hi,lo] = tiles[i].value >= tiles[j].value
-					? [tiles[i],tiles[j]]
-					: [tiles[j],tiles[i]]
-				;
-				for (const op of OPERATORS) {
-					const result = combine(tiles,{a:hi.id,op,b:lo.id},nid);
-					
-					if (!result.ok) continue
-					
-					search(result.tiles,[...steps,`${result.step.text} = ${result.step.value}`]);
-					
-					if (best.value === target) return
+		if (sizeOf(group) === 1) {
+			const value = starters[Math.log2(group)];
+			here.set(value,{ value , prec:ATOM });
+		} else {
+			// every way to split the group into two smaller groups A and B (each split once)
+			for ( let A = (group-1) & group ; A > 0 ; A = (A-1) & group ) {
+				const B = group ^ A;
+				if (A < B) continue
+				
+				for (const a of made[A].values()) {
+					for (const b of made[B].values()) {
+						const [hi,lo] = a.value >= b.value ? [a,b] : [b,a];
+						for (const op of OPERATORS) {
+							const applied = apply(hi.value,op,lo.value);
+							if (!applied.ok || here.has(applied.value)) continue
+							
+							here.set(applied.value,{ value:applied.value , prec:PREC[op] , parts:{ hi , op , lo } });
+						}
+					}
 				}
 			}
 		}
+		
+		// groups come smallest first, so a tie on closeness keeps the shorter answer
+		for (const m of here.values()) {
+			if (!best || Math.abs(m.value - target) < Math.abs(best.value - target)) best = m;
+		}
+		if (best!.value === target) break
 	}
 	
-	search(starters.map(toTile),[]);
-	return best
+	return { value:best!.value , ...describe(best!) }
 }
 
 export function evaluate( target:number , total:number ) {
@@ -157,7 +198,7 @@ export function evaluate( target:number , total:number ) {
 }
 
 
-export function explain( reason:Illegal , a:number , b:number ):string {
+export function criticise( reason:Illegal , a:number , b:number ):string {
 	switch (reason) {
 		case "idempotent":  return "Pick two different numbers."
 		case "negative":    return `${a} - ${b} is negative.`

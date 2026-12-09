@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
-import { type Frequency , type PuzzleDefinition } from "../../puzzles/types.ts";
+import { type Frequency } from "../../puzzles/meta.ts";
+import { type PuzzleDefinition } from "../../puzzles/registry.ts";
 
 
 

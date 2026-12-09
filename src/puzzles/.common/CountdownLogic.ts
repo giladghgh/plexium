@@ -1,4 +1,4 @@
-import { type Frequency } from "../../puzzles/types.ts";
+import { type Frequency } from "../meta.ts";
 
 
 

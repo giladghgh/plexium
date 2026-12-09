@@ -3,7 +3,7 @@ import { useState , useMemo , useRef , useEffect } from "react";
 import {
 	MAX_DURATION , OPERATORS ,
 	type Operator , type Tile , type Move ,
-	toTile , toBracket , combine , nearest , reform , solve , evaluate , explain
+	toTile , toBracket , combine , nearest , reform , solve , evaluate , criticise
 } from "./logic.ts";
 
 import Countdown from "../.common/Countdown.tsx";
@@ -15,10 +15,9 @@ import {
 	startTimer , stopTimer , togglePause , timeUsed ,
 } from "../.common/TimerLogic.ts";
 
-import useProgress from "../.common/progress.ts";
-
 import GameWrapper , { type GameProps } from "../.common/GameWrapper.tsx";
 
+import useProgress from "../.common/useProgress.ts";
 import useToast from "../.common/useToast.tsx";
 
 const icons = import.meta.glob<string>("../../media/controllers/*.png", { eager:true , import:"default" });
@@ -40,18 +39,13 @@ interface Progress {
 	win: boolean
 }
 
-interface Datum {
-	starters: number[]
-	target: number
-}
-
 
 export default function Combos() {
-	return <GameWrapper path="/api/puzzle/combos" Game={GameCombos} />
+	return <GameWrapper puzzle="combos" Game={GameCombos} />
 }
 
 
-function GameCombos({ index , datum , until , delay , found }:GameProps<Datum>) {
+function GameCombos({ index , datum , until , found , delay }:GameProps<"combos">) {
 	// INITIATES
 	const fresh:Progress = { index , timer:initialTimerState , log:[] , fin:false , win:false };
 
@@ -89,12 +83,16 @@ function GameCombos({ index , datum , until , delay , found }:GameProps<Datum>) 
 		].filter(Boolean).join(" ")
 		: expressions.map((t) => t.expr).join("  |  ")
 	;
-	const total = heldTile || expressions.length !== 1
+	const subtotal = heldTile || expressions.length !== 1
 		? 0
 		: expressions[0].value
 	;
+	const scored = progress.fin
+		? nearest(tiles,datum.target)   // the finished answer: same rule as Submit
+		: subtotal                      // during play: the live "=" box
+	;
 	
-	const { diff , cname , score } = evaluate(datum.target,total);
+	const { diff , cname , score } = evaluate(datum.target,scored);
 	
 	
 	// FUNCTIONS
@@ -120,15 +118,16 @@ function GameCombos({ index , datum , until , delay , found }:GameProps<Datum>) 
 	function submit() {
 		setHeld(null);
 		setOprt(null);
-		finish( progress.log , nearest(tiles,datum.target) === datum.target );
+		finish( progress.log );
 	}
 	
 	
-	function finish( log:Move[] , win:boolean ){
+	function finish( log:Move[] ){
 		if (progress.fin || finishedRef.current) return
 		finishedRef.current = true;
 		
-		setSaved({...progress,log,timer:stopTimer(progress.timer),fin:true,win})
+		const final = nearest(reform(datum.starters,log).tiles,datum.target);    // tiles after the last move
+		setSaved({...progress,log,timer:stopTimer(progress.timer),fin:true,win:final === datum.target})
 	}
 	
 	
@@ -169,13 +168,13 @@ function GameCombos({ index , datum , until , delay , found }:GameProps<Datum>) 
 			if (!result.ok) {
 				const A = tiles.find((t) => t.id === held)?.value ?? 0;
 				const B = tiles.find((t) => t.id === id)?.value ?? 0;
-				showToast(explain(result.reason,A,B));
+				showToast(criticise(result.reason,A,B));
 				return
 			}
 			
 			const moves = [...progress.log,move];
 			if (result.tiles.some((t) => (t.value === datum.target))) {
-				finish(moves,true);
+				finish(moves);
 			} else {
 				setSaved({...progress,log:moves})
 			}
@@ -204,7 +203,7 @@ function GameCombos({ index , datum , until , delay , found }:GameProps<Datum>) 
 							state={progress.timer}
 							duration={MAX_DURATION}
 							onTogglePause={() => setSaved({...progress,timer:togglePause(progress.timer)})}
-							onExpire={() => finish(progress.log,false)}
+							onExpire={() => finish(progress.log)}
 						/>
 					</span>
 				</div>
@@ -350,7 +349,7 @@ function GameCombos({ index , datum , until , delay , found }:GameProps<Datum>) 
 									: `${style.total} ${style.wrong}`
 						}
 					>
-						{total ? total : null}
+						{progress.fin ? scored : (subtotal || null)}
 					</div>
 				</div>
 				

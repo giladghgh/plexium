@@ -3,9 +3,9 @@ import { useState , useEffect } from "react";
 import { type TimerState , isRunning , timeLeft } from "./TimerLogic.ts";
 import { displayTimer } from "./TimerLogic.ts";
 
-import ICONplaypause from "../../media/controllers/playpause.png";      // png not svg because only I set the sizing!
-import ICONplay from "../../media/controllers/play.png";
-import ICONpause from "../../media/controllers/pause.png";
+import iconPlayPause from "../../media/controllers/playpause.png";      // png not svg because only I set the sizing!
+import iconPlay from "../../media/controllers/play.png";
+import iconPause from "../../media/controllers/pause.png";
 
 
 
@@ -19,10 +19,10 @@ interface TimerInfo {
 }
 
 const ICONS:Record<TimerState["status"],string> = {
-	idle: ICONplaypause,
-	running: ICONpause,
-	paused: ICONplay,
-	stopped: ICONplaypause,
+	idle: iconPlayPause,
+	running: iconPause,
+	paused: iconPlay,
+	stopped: iconPlayPause,
 }
 
 

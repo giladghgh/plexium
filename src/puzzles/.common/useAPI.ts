@@ -4,26 +4,25 @@ import { useState , useEffect , useCallback } from "react";
 
 
 
-type APIstate<T> =
+type FetchState<T> =
 	| { status:"loading" }
 	| { status:"error" ; error:Error }
-	| { status:"ready" ; data:T ; delay:number }     // delay = diff between server's and user's clocks
+	| { status:"ready" ; delay:number ; data:T }     // delay = diff between server's and user's clocks
 
 
 const MAX_TIMEOUT = 2_147_483_647;
 
 
-export function useAPI<T extends { now:number }>( path:string ) {
-	const [state,setState] = useState<APIstate<T>>({ status:"loading" });
+function useFetch<T extends { now:number }>( path:string ) {
+	const [state,setState] = useState<FetchState<T>>({ status:"loading" });
 	const [attempt,setAttempt] = useState(0);
-	
 	
 	const refetch = useCallback(() => setAttempt((n) => n+1),[]);
 	
-	
 	useEffect(() => {
-		const ctrl = new AbortController();
 		setState({ status:"loading" });
+		
+		const ctrl = new AbortController();     // enables cleanup later
 		
 		fetch( path , {signal:ctrl.signal} )
 			.then((r) => {
@@ -34,7 +33,7 @@ export function useAPI<T extends { now:number }>( path:string ) {
 			.catch((error) => { if (!ctrl.signal.aborted) setState({ status:"error" , error }) })
 		;
 		
-		return () => ctrl.abort();
+		return () => ctrl.abort();              // cleanup
 	},[path,attempt]);
 	
 	return { ...state , refetch }
@@ -42,11 +41,11 @@ export function useAPI<T extends { now:number }>( path:string ) {
 
 
 /**
- *  Enforces auto-fetching when new puzzle iteration is released.
+ *  Enforces auto-fetching when puzzle reiterates.
  *  So I schedule a refetch with setTimeout(), but its waiting time is capped at ~25 days (ms stored as 32-bit int).
  *  If timeout can't outlast iteration release (i.e. for monthly games), it awaits timeout then adds 25 days again.
 **/
-export function useRefetch( until:number|null , delay:number , refetch:() => void ) {
+function useRefetch( until:number|null , delay:number , refetch:() => void ) {
 	useEffect(() => {
 		if (until === null) return
 		
@@ -63,4 +62,20 @@ export function useRefetch( until:number|null , delay:number , refetch:() => voi
 		
 		return () => window.clearTimeout(id);
 	},[until,delay,refetch]);
+}
+
+
+/**
+ *  Attempts to fetch, otherwise reattempts.
+**/
+export default function useAPI<T extends { now:number ; until:number }>( path:string ) {
+	const api = useFetch<T>(path);
+	
+	useRefetch(
+		api.status === "ready" ? api.data.until : null,
+		api.status === "ready" ? api.delay : 0,
+		api.refetch
+	);
+	
+	return api
 }

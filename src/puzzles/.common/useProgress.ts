@@ -1,10 +1,12 @@
 import { useState , useEffect , useRef } from "react";
 
+import { type idPuzzle } from "../meta.ts";
 
 
 
 
-export default function useProgress<T extends { index:number }>( puzzle:string , found:unknown , fresh:T ) {
+
+export default function useProgress<T extends { index:number }>( puzzle:idPuzzle , found:unknown , fresh:T ) {
 	const [value,setValue] = useState<T>(
 		() => (found as T|null) ?? fresh
 	);

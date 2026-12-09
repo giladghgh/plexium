@@ -14,12 +14,12 @@ import {
 	startTimer , stopTimer , togglePause , timeUsed ,
 } from "../.common/TimerLogic.ts";
 
-import useProgress from "../.common/progress.ts";
-
 import GameWrapper , { type GameProps } from "../.common/GameWrapper.tsx";
 
-import ICONsubmit from "../../media/controllers/submit-space.png";
-import ICONsubmit_disabled from "../../media/controllers/submit-dimgrey.png";
+import useProgress from "../.common/useProgress.ts";
+
+import iconSubmit from "../../media/controllers/submit-space.png";
+import iconSubmit_disabled from "../../media/controllers/submit-dimgrey.png";
 
 import style from "./Decypher.module.css";
 
@@ -35,19 +35,13 @@ interface Progress {
 	win: boolean
 }
 
-interface Datum {
-	plain: string
-	shift: number
-	hint: string
-}
-
 
 export default function Decypher() {
-	return <GameWrapper path="/api/puzzle/decypher" Game={GameDecypher} />
+	return <GameWrapper puzzle="decypher" Game={GameDecypher} />
 }
 
 
-function GameDecypher({ index , datum , until , delay , found }:GameProps<Datum>) {
+function GameDecypher({ index , datum , until , found , delay }:GameProps<"decypher">) {
 	// INITIATES
 	const fresh:Progress = { index , timer:initialTimerState , log:[] , fin:false , win:false };
 	
@@ -150,7 +144,7 @@ function GameDecypher({ index , datum , until , delay , found }:GameProps<Datum>
 						type="submit"
 						disabled={progress.fin}
 					>
-						<img src={progress.fin ? ICONsubmit_disabled : ICONsubmit}/>
+						<img src={progress.fin ? iconSubmit_disabled : iconSubmit}/>
 					</button>
 				</form>
 				
