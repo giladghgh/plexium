@@ -76,15 +76,15 @@ export default function Home() {
 				<ol className="get-started">
 					<li>
 						<h3>Pick a puzzle</h3>
-						<p className="mute">Find your forte and test it. If you have one.</p>
+						<p className="mute">Find your forte, if you have one, and test it with one of my puzzles.</p>
 					</li>
 					<li>
 						<h3>Beat the puzzle</h3>
-						<p className="mute">Some puzzles reward deliberation, others reward speed. Unlucky for you.</p>
+						<p className="mute">Some puzzles reward deliberation, others reward speed. Unlucky for you either way.</p>
 					</li>
 					<li>
 						<h3>Try it again</h3>
-						<p className="mute">Puzzles refresh for everyone at the same time, so you can't cheat.</p>
+						<p className="mute">Come back when the puzzle refreshes, just make sure you practice in the meantime.</p>
 					</li>
 				</ol>
 			</section>
