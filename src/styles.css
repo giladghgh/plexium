@@ -424,7 +424,8 @@ section {
 	}
 }
 
-.moustache {
+.moustache,
+.eyebrow{
 	color: var(--accent-down);
 	font-size: 0.8rem;
 	font-weight: 700;
