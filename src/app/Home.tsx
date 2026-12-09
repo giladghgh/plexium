@@ -11,16 +11,11 @@ export default function Home() {
 	return (
 		<>
 			<section className="hero">
-				<p className="eyebrow">
-					BITE-SIZED BRAIN BOGGLERS
-				</p>
 				<h1 className="title">
-					WELCOME TO <span className="accent">PLEXIUM</span>.
+					THIS IS <span className="accent">PLEXIUM</span>
 				</h1>
-				<p className="subtitle">
-					New puzzles on a daily, weekly, or monthly rhythm.
-					<br/>
-					No ads, no riff raff, no account needed.
+				<p className="moustache">
+					THE HOME OF BITE-SIZED BRAIN BOGGLERS
 				</p>
 				<div className="buttons">
 					<Link to="/latest" className="button">PLAY THE LATEST</Link>
