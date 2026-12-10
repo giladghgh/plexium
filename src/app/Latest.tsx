@@ -1,7 +1,7 @@
+import { Link } from "react-router-dom";
+
 import Puzzlecard from "./components/Puzzlecard.tsx";
 import { puzzles } from "../puzzles/registry";
-import {Link} from "react-router-dom";
-import {Suspense} from "react";
 
 
 
