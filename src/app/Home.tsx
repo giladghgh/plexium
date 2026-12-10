@@ -76,7 +76,7 @@ export default function Home() {
 				<ol className="get-started">
 					<li>
 						<h3>Pick a puzzle</h3>
-						<p className="mute">Find your forte, if you have one, and test it with one of my puzzles.</p>
+						<p className="mute">Find your forte (if you have one) and test it with one of my puzzles.</p>
 					</li>
 					<li>
 						<h3>Beat the puzzle</h3>

@@ -384,7 +384,7 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 						
 						<p>
 							You were {progress.win ? " spot on. " : ` ${diff} off. `}
-							Our solution is:
+							My solution is:
 						</p>
 						<ul className={style.steps}>
 							{solution?.steps.map((step,i) => (
