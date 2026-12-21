@@ -3,9 +3,9 @@ import { useState , useEffect } from "react";
 import { type TimerState , isRunning , timeLeft } from "./TimerLogic.ts";
 import { displayTimer } from "./TimerLogic.ts";
 
-import iconPlayPause from "../../media/controllers/playpause.png";      // png not svg because only I set the sizing!
-import iconPlay from "../../media/controllers/play.png";
-import iconPause from "../../media/controllers/pause.png";
+import iconPlayPause from ":/media/controllers/playpause.png";      // png not svg because only I set the sizing!
+import iconPlay from ":/media/controllers/play.png";
+import iconPause from ":/media/controllers/pause.png";
 
 
 

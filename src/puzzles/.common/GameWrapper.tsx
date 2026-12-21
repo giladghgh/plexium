@@ -2,7 +2,7 @@ import { type ComponentType } from "react";
 
 import { type idPuzzle } from "../meta.ts";
 
-import type { PuzzleResponse , Datums } from "../.common/api.shared.ts";
+import type { GameMetadata , Datums } from "../.common/api.shared.ts";
 
 import useAPI from "./useAPI.ts";
 
@@ -15,7 +15,7 @@ export interface GameProps<P extends idPuzzle> { index:number ; datum:Datums[P] 
 
 
 export default function GameWrapper<P extends idPuzzle>({ puzzle , Game }:{ puzzle:P ; Game:ComponentType<GameProps<P>> }) {
-	const api = useAPI<PuzzleResponse<P>>(`/api/puzzle/${puzzle}`);
+	const api = useAPI<GameMetadata<P>>(`/api/puzzle/${puzzle}`);
 	
 	switch (api.status) {
 		case "loading":

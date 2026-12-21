@@ -1,10 +1,7 @@
 import { type CSSProperties } from "react";
-import {Link, NavLink} from "react-router-dom";
+import { Link , NavLink } from "react-router-dom";
 
-const icons = import.meta.glob<string>("../../media/links/*.png", { eager:true , import:"default" });
-const ICONS = Object.fromEntries(
-	Object.entries(icons).map(([path,url]) => [path.split("/").pop()!.replace(".png",""), url])
-);
+import { ICONS } from ":/media";
 
 
 
@@ -28,7 +25,7 @@ export default function NavigationBar() {
 	return (
 		<div className="nav-bar">
 			<div className="nav-group">
-				<NavLink className={navClass} to="/" end>
+				<NavLink className={navClass} to="/" end viewTransition>
 					<NavIcon src={ICONS["home"]} to="home" />
 				</NavLink>
 			</div>
@@ -36,19 +33,19 @@ export default function NavigationBar() {
 			<div className="nav-gap"/>
 			
 			<div className="nav-group">
-				<NavLink className={navClass} to="/latest">
+				<NavLink className={navClass} to="/latest" viewTransition>
 					<NavIcon src={ICONS["latest"]} fill={ICONS["latest-fill"]} to="latest" />
 				</NavLink>
 				
-				<NavLink className={navClass} to="/all">
+				<NavLink className={navClass} to="/all" viewTransition>
 					<NavIcon src={ICONS["all"]} fill={ICONS["all-fill"]} to="all" />
 				</NavLink>
 				
-				<NavLink className={navClass} to="/guidance">
+				<NavLink className={navClass} to="/guidance" viewTransition>
 					<NavIcon src={ICONS["guidance"]} fill={ICONS["guidance-fill"]} to="guidance" />
 				</NavLink>
 				
-				<NavLink className={navClass} to="/about">
+				<NavLink className={navClass} to="/about" viewTransition>
 					<NavIcon src={ICONS["about"]} fill={ICONS["about-fill"]} to="about" />
 				</NavLink>
 			</div>
@@ -56,11 +53,11 @@ export default function NavigationBar() {
 			<div className="nav-gap"/>
 			
 			<div className="nav-group">
-				<Link to="/signin" className="nav-item button bare">
+				<Link to="/signin" className="nav-item button nude" viewTransition>
 					Sign In
 				</Link>
 				
-				<Link to="/register" className="nav-item button">
+				<Link to="/register" className="nav-item button" viewTransition>
 					Register
 				</Link>
 			</div>

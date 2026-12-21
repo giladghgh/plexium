@@ -4,19 +4,23 @@
  *  No React or browser-only imports: the Worker imports this file.
  **/
 
-import { type idPuzzle } from "../meta.ts";     // or catalogue.ts, if you renamed it
+import { type idPuzzle } from "../meta.ts";
+
+import { type TimerState } from "./TimerLogic.ts";
 
 
 
 
 
-// ─── PUZZLE DATA (one entry per puzzle, matching its data.server.json) ────────────
+// ─── PUZZLE DATA (one entry per puzzle, matching its data.json) ────────────
 
+export interface VerbatimDatum { word:string }
 export interface DecypherDatum { plain:string ; shift:number ; hint:string }
 export interface CombosDatum   { starters:number[] ; target:number }
 
 /** Which kind of datum each puzzle sends. TypeScript requires every puzzle in Meta to appear here. **/
 export type Datums = {
+	verbatim: VerbatimDatum
 	decypher: DecypherDatum
 	combos:   CombosDatum
 }
@@ -25,15 +29,22 @@ export type Datums = {
 
 // ─── GET /api/puzzle/<id> ──────────────────────────────────────────────────
 
-/** What every game's saved progress has at minimum. The rest is up to each game. **/
-export interface SavedProgress { index:number }
+/** Saved progress in a specific game (i.e. one instance of a puzzle) **/
+export interface GameProgress {
+	index: number
+	timer: TimerState
+	log: unknown            // to be specified in each puzzle's code
+	fin: boolean
+	win: boolean
+}
 
-export interface PuzzleResponse<P extends idPuzzle> {
+/** Metadata about a specific game (i.e. one instance of a puzzle) **/
+export interface GameMetadata<P extends idPuzzle> {
 	index: number
 	now:   number
 	until: number
 	datum: Datums[P]
-	found: SavedProgress|null
+	found: GameProgress|null
 }
 
 

@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 
-import Puzzlecard , { Puzzlepotential } from "./components/Puzzlecard.tsx";
-import { puzzles } from "../puzzles/registry";
+import Puzzlecard , { Puzzlepotential } from "../components/Puzzlecard.tsx";
+import Decor from "../components/Decor.tsx";
+
+import { puzzles } from ":/puzzles/registry.ts";
 
 
 
@@ -10,6 +12,12 @@ import { puzzles } from "../puzzles/registry";
 export default function Home() {
 	return (
 		<>
+			<Decor flash={[
+				{ name:"puzzle1" , size:15 , side:"right" , top:10 , angle:8 },
+				{ name:"puzzle5" , size:18 , side:"left" , top:55 , offset:20 , angle:-10 },
+				{ name:"hourglass1" , size:10 , side:"left" , top:3 , offset:10 , angle:-15 },
+			]} />
+			
 			<section className="hero">
 				<p className="eyebrow">
 					BITE-SIZED BRAIN BOGGLERS
@@ -17,11 +25,6 @@ export default function Home() {
 				<h1 className="title">
 					WELCOME TO <span className="accent">PLEXIUM</span>.
 				</h1>
-				{/*<p className="subtitle">*/}
-				{/*	New puzzles on a daily, weekly, or monthly rhythm.*/}
-				{/*	<br/>*/}
-				{/*	No ads, no riff raff, no account needed.*/}
-				{/*</p>*/}
 				<div className="buttons">
 					<Link to="/latest" className="button">PLAY THE LATEST</Link>
 					<Link to="/guidance" className="button bald">HOW IT WORKS</Link>
@@ -49,11 +52,6 @@ export default function Home() {
 				</div>
 				<div className="section-grid">
 					<Puzzlepotential
-						name="Verbatim"
-						brief="Infer the secret words using clues about letters and their positions."
-						frequency="daily"
-					/>
-					<Puzzlepotential
 						name="Paces"
 						brief="Morph one word to another using the fewest changes."
 						frequency="daily"
@@ -76,15 +74,15 @@ export default function Home() {
 				<ol className="get-started">
 					<li>
 						<h3>Pick a puzzle</h3>
-						<p className="mute">Find your forte (if you have one) and test it with one of my puzzles.</p>
+						<p className="mute">Find your forte and test it. If you have one.</p>
 					</li>
 					<li>
 						<h3>Beat the puzzle</h3>
-						<p className="mute">Some puzzles reward deliberation, others reward speed. Unlucky for you either way.</p>
+						<p className="mute">Some puzzles reward deliberation, others reward speed. Either way, unlucky for you.</p>
 					</li>
 					<li>
 						<h3>Try it again</h3>
-						<p className="mute">Come back when the puzzle refreshes, just make sure you practice in the meantime.</p>
+						<p className="mute">Come back when the puzzle refreshes. Just make sure you actually practice in the meantime.</p>
 					</li>
 				</ol>
 			</section>

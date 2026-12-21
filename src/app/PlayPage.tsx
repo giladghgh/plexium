@@ -24,14 +24,20 @@ export default function PlayPage() {
 	
 	const { Component } = puzzle
 	return (
-		<section>
-			<h1 className="title">{puzzle.title}</h1>
-			<Link to="/latest" className="link">
-				← Latest puzzles
-			</Link>
-			<Suspense fallback={<p className="tarry">Fetching...</p>}>
-				<Component />
-			</Suspense>
-		</section>
+		<>
+			<section>
+				<h1 className="title">
+					<span className="trans-title" style={{viewTransitionName:`title-${puzzle.id}`}}>
+						{puzzle.title}
+					</span>
+				</h1>
+				<Link to="/latest" className="link" viewTransition>
+					← Latest puzzles
+				</Link>
+				<Suspense fallback={<p className="tarry">Fetching...</p>}>
+					<Component />
+				</Suspense>
+			</section>
+		</>
 	)
 }

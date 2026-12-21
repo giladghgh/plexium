@@ -10,16 +10,19 @@ import Countdown from "../.common/Countdown.tsx";
 import Timer from "../.common/Timer.tsx";
 import {
 	initialTimerState ,
-	type TimerState ,
 	startTimer , stopTimer , togglePause , timeUsed ,
 } from "../.common/TimerLogic.ts";
+
+import { type GameProgress } from "../.common/api.shared.ts";
+
+import Odometer from "../.common/Odometer.tsx";
 
 import GameWrapper , { type GameProps } from "../.common/GameWrapper.tsx";
 
 import useProgress from "../.common/useProgress.ts";
 
-import iconSubmit from "../../media/controllers/submit-space.png";
-import iconSubmit_disabled from "../../media/controllers/submit-dimgrey.png";
+import iconSubmit from ":/media/controllers/submit-space.png";
+import iconSubmit_disabled from ":/media/controllers/submit-dimgrey.png";
 
 import style from "./Decypher.module.css";
 
@@ -27,13 +30,7 @@ import style from "./Decypher.module.css";
 
 
 
-interface Progress {
-	index: number
-	timer: TimerState
-	log: string[]
-	fin: boolean
-	win: boolean
-}
+interface Progress extends GameProgress { log:string[] }
 
 
 export default function Decypher() {
@@ -44,6 +41,8 @@ export default function Decypher() {
 function GameDecypher({ index , datum , until , found , delay }:GameProps<"decypher">) {
 	// INITIATES
 	const fresh:Progress = { index , timer:initialTimerState , log:[] , fin:false , win:false };
+	
+	const [revealed,setRevealed] = useState(false);
 	
 	const [input,setInput] = useState("");
 	const [saved,setSaved] = useProgress<Progress>("decypher",found,fresh);
@@ -64,10 +63,10 @@ function GameDecypher({ index , datum , until , found , delay }:GameProps<"decyp
 	
 	
 	// FUNCTIONS
-	useEffect(() => {
-		if (progress.timer.status != "idle" || progress.fin) return
+	useEffect(() => {       // update progress (after odometer)
+		if (!revealed || progress.timer.status != "idle" || progress.fin) return
 		setSaved({...progress,timer:startTimer(progress.timer)})
-	},[progress.fin,progress.timer.status])
+	},[revealed,progress.fin,progress.timer.status])
 	
 	
 	function finish( log:string[] , win:boolean ){
@@ -104,12 +103,16 @@ function GameDecypher({ index , datum , until , found , delay }:GameProps<"decyp
 			
 			<div className="board">
 				<span className={style.cipherText}>
-					{cipherText}
+					<Odometer
+						text={cipherText}
+						duration={1750}
+						onDone={() => setRevealed(true)}
+					/>
 				</span>
 			</div>
 			
 			<div className="split">
-				<div className="remainders">
+				<div className="floaters">
 					<span className="fleft">
 						Time remaining:
 						&nbsp;

@@ -1,4 +1,4 @@
-import { useState , useMemo , useRef , useEffect } from "react";
+import { useState , useEffect , useRef , useMemo } from "react";
 
 import {
 	MAX_DURATION , OPERATORS ,
@@ -11,19 +11,19 @@ import Countdown from "../.common/Countdown.tsx";
 import Timer from "../.common/Timer.tsx";
 import {
 	initialTimerState ,
-	type TimerState ,
 	startTimer , stopTimer , togglePause , timeUsed ,
 } from "../.common/TimerLogic.ts";
+
+import { type GameProgress } from "../.common/api.shared.ts";
+
+import Odometer from "../.common/Odometer.tsx";
 
 import GameWrapper , { type GameProps } from "../.common/GameWrapper.tsx";
 
 import useProgress from "../.common/useProgress.ts";
 import useToast from "../.common/useToast.tsx";
 
-const icons = import.meta.glob<string>("../../media/controllers/*.png", { eager:true , import:"default" });
-const ICONS = Object.fromEntries(
-	Object.entries(icons).map(([path,url]) => [path.split("/").pop()!.replace(".png",""), url])
-);
+import { ICONS , CONTROLLERS } from ":/media";
 
 import style from "./Combos.module.css";
 
@@ -31,13 +31,7 @@ import style from "./Combos.module.css";
 
 
 
-interface Progress {
-	index: number
-	timer: TimerState
-	log: Move[]
-	fin: boolean
-	win: boolean
-}
+interface Progress extends GameProgress { log:Move[] }
 
 
 export default function Combos() {
@@ -48,7 +42,9 @@ export default function Combos() {
 function GameCombos({ index , datum , until , found , delay }:GameProps<"combos">) {
 	// INITIATES
 	const fresh:Progress = { index , timer:initialTimerState , log:[] , fin:false , win:false };
-
+	
+	const [revealed,setRevealed] = useState(false);
+	
 	const [held,setHeld] = useState<number|null>(null);
 	const [oprt,setOprt] = useState<Operator|null>(null);
 	
@@ -83,24 +79,23 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 		].filter(Boolean).join(" ")
 		: expressions.map((t) => t.expr).join("  |  ")
 	;
-	const subtotal = heldTile || expressions.length !== 1
-		? 0
-		: expressions[0].value
+	const subtotal = heldTile
+		? (oprt || heldTile.id < datum.starters.length ? 0 : heldTile.value)   // a number you made, waiting for an operator
+		: (expressions.length === 1 ? expressions[0].value : 0)
 	;
 	const scored = progress.fin
-		? nearest(tiles,datum.target)   // the finished answer: same rule as Submit
-		: subtotal                      // during play: the live "=" box
+		? (expressions.length ? nearest(expressions,datum.target) : 0)  // closest number the player made (null: made none)
+		: subtotal                                                      // during play: the live "=" box
 	;
 	
 	const { diff , cname , score } = evaluate(datum.target,scored);
 	
 	
 	// FUNCTIONS
-	useEffect(() => {
-		if (progress.timer.status != "idle" || progress.fin) return
-		
+	useEffect(() => {       // update progress (after odometer)
+		if (!revealed || progress.timer.status != "idle" || progress.fin) return
 		setSaved({...progress,timer:startTimer(progress.timer)})
-	},[progress.fin,progress.timer.status])
+	},[revealed,progress.fin,progress.timer.status])
 	
 	
 	function undo() {
@@ -126,8 +121,8 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 		if (progress.fin || finishedRef.current) return
 		finishedRef.current = true;
 		
-		const final = nearest(reform(datum.starters,log).tiles,datum.target);    // tiles after the last move
-		setSaved({...progress,log,timer:stopTimer(progress.timer),fin:true,win:final === datum.target})
+		const final = reform(datum.starters,log).tiles.filter((t) => t.id >= datum.starters.length);    // numbers made, after the last move
+		setSaved({...progress,log,timer:stopTimer(progress.timer),fin:true,win:final.some((t) => t.value === datum.target)})
 	}
 	
 	
@@ -159,8 +154,9 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 				return
 			}
 			
+			const nid = datum.starters.length + progress.log.length;      // the id the result will get
 			const move = { a:held , op:oprt , b:id };
-			const result = combine(tiles , move , datum.starters.length + progress.log.length)
+			const result = combine(tiles,move,nid)
 			setHeld(null);
 			setOprt(null);
 			
@@ -177,6 +173,7 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 				finish(moves);
 			} else {
 				setSaved({...progress,log:moves})
+				setHeld(nid);      // the result starts selected, so you can carry on from it
 			}
 		}
 	}
@@ -190,12 +187,16 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 			
 			<div className="board">
 				<span className={style.numTarget}>
-					{datum.target}
+					<Odometer
+						text={datum.target.toString()}
+						animate={progress.timer.status === "idle" && !progress.fin}
+						onDone={() => setRevealed(true)}
+					/>
 				</span>
 			</div>
 			
 			<div className="split">
-				<div className="remainders">
+				<div className="floaters">
 					<span className="fleft">
 						Time remaining:
 						&nbsp;
@@ -217,7 +218,7 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 							onClick={undo}
 							disabled={progress.fin || progress.log.length === 0}
 						>
-							<img src={ICONS["undo"]}/>
+							<img src={CONTROLLERS["undo"]}/>
 						</button>
 						<span className="tooltip">Undo</span>
 					</div>
@@ -227,7 +228,7 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 							onClick={clear}
 							disabled={progress.fin || progress.log.length === 0}
 						>
-							<img src={ICONS["clear"]}/>
+							<img src={CONTROLLERS["clear"]}/>
 						</button>
 						<span className="tooltip">Clear</span>
 					</div>
@@ -235,9 +236,9 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 						<button
 							className="controller"
 							onClick={submit}
-							disabled={progress.fin}
+							disabled={progress.fin || progress.log.length === 0}
 						>
-							<img src={ICONS["submit"]}/>
+							<img src={CONTROLLERS["submit"]}/>
 						</button>
 						<span className="tooltip">Submit</span>
 					</div>

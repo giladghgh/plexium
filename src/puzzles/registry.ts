@@ -1,6 +1,9 @@
 import { lazy , type ComponentType } from "react";
 
-import { METAS , PUZZLE_IDS , type idPuzzle , type PuzzleMeta } from "./meta.ts";
+import {
+	METAS , PUZZLE_IDS ,
+	type idPuzzle , type PuzzleMeta
+} from "./meta.ts";
 
 
 
@@ -21,6 +24,7 @@ export interface PuzzleDefinition extends PuzzleMeta {
 const COMPONENTS:Record<idPuzzle,ComponentType> = {
 	decypher: lazy(() => import("./decypher/Decypher.tsx")),
 	combos:   lazy(() => import("./combos/Combos.tsx")),
+	verbatim: lazy(() => import("./verbatim/Verbatim.tsx")),
 };
 
 

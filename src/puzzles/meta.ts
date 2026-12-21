@@ -10,18 +10,22 @@ export interface PuzzleMeta {
 
 /** Every live puzzle in display order. **/
 export const METAS = {
-	decypher: {
-		title: "Decypher",
-		brief: "Crack the Caesar-encrypted phrase.",
-		frequency: "monthly",
+	verbatim: {
+		title: "Verbatim",
+		brief: "Guess the secret word using letter and placement clues.",
+		frequency: "daily",
 	},
+	// letterstorm: { ... },
 	combos: {
 		title: "Combos",
 		brief: "Reach the target number by combining the starter numbers.",
 		frequency: "weekly",
 	},
-	// letterstorm: { ... },
-	// verbatim: { ... },
+	decypher: {
+		title: "Decypher",
+		brief: "Crack the Caesar-encrypted phrase.",
+		frequency: "monthly",
+	},
 } as const satisfies Record<string,PuzzleMeta>
 
 
