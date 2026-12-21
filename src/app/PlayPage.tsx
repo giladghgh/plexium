@@ -25,6 +25,9 @@ export default function PlayPage() {
 	const { Component } = puzzle
 	return (
 		<>
+			{/* facilitates view transition */}
+			<div className="trans-surface" style={{viewTransitionName:`puzzlecard-${puzzle.id}`}} />
+			
 			<section>
 				<h1 className="title">
 					<span className="trans-title" style={{viewTransitionName:`title-${puzzle.id}`}}>

@@ -31,6 +31,8 @@
 	--shadow-click: 0 0 15px black;
 	--shadow-click-large: 0 0 30px black;
 	
+	--filter-glass: blur(4px) saturate(150%) brightness(0.75);
+	
 	/* fillers */
 	--icon: none;
 	--icon-fill: none;
@@ -128,33 +130,96 @@ section {
 
 /* ──────────────────────── TRANSITIONS ─── */
 
-.trans-title {
-	display: inline-block;                      /* snapshots just the text, so it scales cleanly */
+/* ── all ── */
+main > :not(.decor) {
+	animation: page-in 0.3s ease-in-out both;
+}
+@keyframes page-in {
+	from {
+		opacity: 0;
+		translate: 0 0.25rem;
+	}
+}
+
+/* ── transitive elements ── */
+.trans-surface {
+	position: fixed;
+	inset: 0;
+	visibility: hidden;                         /* only exists as the card's landing spot */
+	pointer-events: none;
+	view-transition-class: surface;
+}
+
+.trans-title   {
+	display: inline-block;
 	view-transition-class: title;
 }
 
-/* how named elements move and resize between pages */
-::view-transition-group(*.puzzlecard),
-::view-transition-group(*.title) {
-	animation-duration: 0.35s;
+
+/* ── transitive groups ── */
+::view-transition-group(sitename),
+::view-transition-group(navbar) {
+	z-index: 3;
+}
+
+::view-transition-group(title) {
+	z-index: 2;
+}
+
+::view-transition-group(surface) {
+	z-index: 1;
+}
+
+::view-transition-group(navbar) {
+	border-radius: 30px;
+	backdrop-filter: blur(5px) saturate(175%) brightness(1.15);
+}
+
+::view-transition-group(surface),
+::view-transition-group(puzzlecard),
+::view-transition-group(title) {
+	animation-duration: 0.75s;
 	animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* new puzzlecard on next page */
-::view-transition-new(*.puzzlecard):only-child {
-	animation: puzzlecard-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+::view-transition-image-pair(surface) {       /* draws box itself */
+	background: var(--card);
+	border: var(--border);
+	border-radius: 15px;
+	animation: surface-out 0.75s ease both;
+}
+@keyframes surface-out {
+	0%,50% { opacity: 1; }                      /* stays opaque for 50% of animation */
+	100%   { opacity: 0; }                      /* then fades out */
 }
 
-/* new puzzlecard not on next page */
-::view-transition-old(*.puzzlecard):only-child {
-	animation: puzzlecard-out 0.15s ease-in both;
+::view-transition-old(surface),
+::view-transition-new(surface) {              /* hides both screenshots so only animation shows */
+	display: none;
 }
 
+/* titles of the other cards get out of the way quickly */
+::view-transition-old(title):only-child {
+	animation: quick-out 0.12s ease both;
+}
+@keyframes quick-out {
+	to { opacity: 0; }
+}
+
+/* a card that's new on this page fades and rises in */
+::view-transition-new(puzzlecard):only-child {
+	animation: puzzlecard-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
 @keyframes puzzlecard-in {
 	from {
 		opacity: 0;
 		translate: 0 1rem;
 	}
+}
+
+/* a card that isn't on the next page fades away */
+::view-transition-old(puzzlecard):only-child {
+	animation: puzzlecard-out 0.2s ease-in both;
 }
 @keyframes puzzlecard-out {
 	to {
@@ -309,7 +374,7 @@ section {
 	padding: 0.5rem 2rem 0.5rem 1.5rem;
 	
 	/* glass effect */
-	backdrop-filter: blur(4px) saturate(150%) brightness(0.75);
+	backdrop-filter: var(--filter-glass);
 	
 	/* depth */
 	box-shadow:
@@ -317,6 +382,9 @@ section {
 		inset 0 -1px 1px rgb(255 255 255 / 0.1),
 		inset 0 0 12px rgb(255 255 255 / 0.05),
 		0 10px 30px -6px rgb(0 0 0 / 0.35);
+	
+	/* animation layering */
+	view-transition-name: navbar;
 	
 	/* setup for rim and sheen */
 	&::before,

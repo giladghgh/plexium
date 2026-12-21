@@ -36,7 +36,9 @@ export default function Home() {
 			<section>
 				<div className="section-head">
 					<h3>Available now</h3>
-					<Link to="/latest" className="link">See latest →</Link>
+					<Link to="/latest" className="link">
+						See latest →
+					</Link>
 				</div>
 				<div className="section-grid">
 					<Puzzlecard puzzle={puzzles[0]}/>

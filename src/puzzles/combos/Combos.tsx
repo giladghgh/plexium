@@ -23,7 +23,7 @@ import GameWrapper , { type GameProps } from "../.common/GameWrapper.tsx";
 import useProgress from "../.common/useProgress.ts";
 import useToast from "../.common/useToast.tsx";
 
-import { ICONS , CONTROLLERS } from ":/media";
+import { CONTROLLERS } from ":/media";
 
 import style from "./Combos.module.css";
 

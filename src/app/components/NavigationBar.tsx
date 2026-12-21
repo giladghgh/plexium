@@ -25,7 +25,7 @@ export default function NavigationBar() {
 	return (
 		<div className="nav-bar">
 			<div className="nav-group">
-				<NavLink className={navClass} to="/" end viewTransition>
+				<NavLink className={navClass} to="/" end>
 					<NavIcon src={ICONS["home"]} to="home" />
 				</NavLink>
 			</div>
@@ -33,19 +33,19 @@ export default function NavigationBar() {
 			<div className="nav-gap"/>
 			
 			<div className="nav-group">
-				<NavLink className={navClass} to="/latest" viewTransition>
+				<NavLink className={navClass} to="/latest">
 					<NavIcon src={ICONS["latest"]} fill={ICONS["latest-fill"]} to="latest" />
 				</NavLink>
 				
-				<NavLink className={navClass} to="/all" viewTransition>
+				<NavLink className={navClass} to="/all">
 					<NavIcon src={ICONS["all"]} fill={ICONS["all-fill"]} to="all" />
 				</NavLink>
 				
-				<NavLink className={navClass} to="/guidance" viewTransition>
+				<NavLink className={navClass} to="/guidance">
 					<NavIcon src={ICONS["guidance"]} fill={ICONS["guidance-fill"]} to="guidance" />
 				</NavLink>
 				
-				<NavLink className={navClass} to="/about" viewTransition>
+				<NavLink className={navClass} to="/about">
 					<NavIcon src={ICONS["about"]} fill={ICONS["about-fill"]} to="about" />
 				</NavLink>
 			</div>
@@ -53,11 +53,11 @@ export default function NavigationBar() {
 			<div className="nav-gap"/>
 			
 			<div className="nav-group">
-				<Link to="/signin" className="nav-item button nude" viewTransition>
+				<Link to="/signin" className="nav-item button nude">
 					Sign In
 				</Link>
 				
-				<Link to="/register" className="nav-item button" viewTransition>
+				<Link to="/register" className="nav-item button">
 					Register
 				</Link>
 			</div>
