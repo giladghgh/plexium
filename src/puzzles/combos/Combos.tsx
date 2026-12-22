@@ -189,7 +189,7 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 				<span className={style.numTarget}>
 					<Odometer
 						text={datum.target.toString()}
-						animate={progress.timer.status === "idle" && !progress.fin}
+						animateOn={progress.timer.status === "idle" && !progress.fin}
 						onDone={() => setRevealed(true)}
 					/>
 				</span>

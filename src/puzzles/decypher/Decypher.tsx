@@ -106,6 +106,7 @@ function GameDecypher({ index , datum , until , found , delay }:GameProps<"decyp
 					<Odometer
 						text={cipherText}
 						duration={1750}
+						animateOn={progress.timer.status === "idle" && !progress.fin}
 						onDone={() => setRevealed(true)}
 					/>
 				</span>

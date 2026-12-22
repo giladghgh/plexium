@@ -31,14 +31,14 @@ type Props = {
 	spins?    : number,
 	
 	// false shows the final text straight away.
-	animate?  : boolean,
+	animateOn?  : boolean,
 	
 	// Called once the last character has settled.
 	onDone?   : () => void,
 };
 
 
-export default function Odometer({ text , duration=1250 , tick=40 , spins=8 , animate=true , onDone }:Props) {
+export default function Odometer({ text , duration=1250 , tick=40 , spins=8 , animateOn=true , onDone }:Props) {
 	const reduce = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches , []);
 	
 	
@@ -62,7 +62,7 @@ export default function Odometer({ text , duration=1250 , tick=40 , spins=8 , an
 	},[text,duration,tick,spins]);
 	
 	
-	const [frame,setFrame] = useState(reduce || !animate ? total : 0);
+	const [frame,setFrame] = useState(reduce || !animateOn ? total : 0);
 	
 	useEffect(() => {
 		if (frame >= total) {
