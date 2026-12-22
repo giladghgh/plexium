@@ -9,40 +9,8 @@
 .flash {
 	position: absolute;
 	height: auto;
-	will-change: transform;
-	animation:
-		flash-in 0.75s ease-out both,
-		var(--drift-path, drift-a) var(--drift-time, 23s) ease-in-out var(--drift-delay, 0s) infinite var(--drift-dir, alternate);
-	
-	/* each rule sets one thing, and their cycles (2, 3, 4, 5) overlap differently,
-	   so the first 60 flashes all get a different combination */
-	&:nth-child(2n)   { --drift-dir: alternate-reverse; }
-	
-	&:nth-child(3n+1) { --drift-path: drift-b; }
-	&:nth-child(3n+2) { --drift-path: drift-c; }
-	
-	&:nth-child(4n+1) { --drift-time: 29s; }
-	&:nth-child(4n+2) { --drift-time: 19s; }
-	&:nth-child(4n+3) { --drift-time: 34s; }
-	
-	&:nth-child(5n+1) { --drift-delay: -7s; }
-	&:nth-child(5n+2) { --drift-delay: -13s; }
-	&:nth-child(5n+3) { --drift-delay: -4s; }
-	&:nth-child(5n+4) { --drift-delay: -17s; }
-}
-@keyframes drift-a {
-	33%  { transform: translate(1.5rem, -2rem) rotate(12deg); }
-	66%  { transform: translate(-1rem, 1.25rem) rotate(-9deg); }
-	100% { transform: translate(2rem, 1rem) rotate(6deg); }
-}
-@keyframes drift-b {
-	25%  { transform: translate(-1.25rem, -1rem) rotate(-8deg); }
-	60%  { transform: translate(1rem, -2.5rem) rotate(10deg); }
-	100% { transform: translate(-2rem, 0.5rem) rotate(-14deg); }
-}
-@keyframes drift-c {
-	40%  { transform: translate(0.75rem, 2rem) rotate(11deg) scale(1.02); }
-	100% { transform: translate(-1.5rem, -1.25rem) rotate(-12deg) scale(0.98); }
+	will-change: transform;                     /* the floating movement is set from Decor.tsx */
+	animation: flash-in 0.75s ease-out both;
 }
 @keyframes flash-in {
 	from {

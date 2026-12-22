@@ -19,6 +19,7 @@
 	box-shadow: var(--shadow-plain);
 	text-decoration: none;
 	view-transition-class: puzzlecard;
+	transition-duration: 0.1s;
 	
 	& h2 {
 		margin: 0.25rem 0;
@@ -67,7 +68,7 @@
 	}
 	
 	&:hover {
-		border-color: rgb(from dimgrey r g b / 0.5);
+		border-color: rgb(from dimgrey r g b / 0.35);
 		transition-duration: 0.15s;
 	}
 }

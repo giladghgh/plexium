@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { createBrowserRouter , RouterProvider , Link , type RouteObject } from "react-router-dom";
 
 import App from "./app/App.tsx";
-import PlayPage from "./app/PlayPage";
+import PlayPage from "./app/pages/PlayPage.tsx";
 
 import Decor from "./app/components/Decor.tsx";
 
@@ -17,7 +17,7 @@ import "./styles.css";
 const pages = import.meta.glob<{ default:ComponentType }>("./app/pages/*.tsx");
 
 const pageRoutes:RouteObject[] = Object.entries(pages).map(([file,load]) => {
-	const name = file.split("/").pop()!.replace(".tsx","").toLowerCase();
+	const name = file.split("/").pop()!.replace(".tsx","").replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase();
 	const lazy = async () => ({ Component: (await load()).default });
 	
 	return name === "home"

@@ -1,11 +1,8 @@
 import { useState , useEffect } from "react";
 
-import { type TimerState , isRunning , timeLeft } from "./TimerLogic.ts";
-import { displayTimer } from "./TimerLogic.ts";
+import { type TimerState , isRunning , displayTimer , timeLeft } from "./TimerLogic.ts";
 
-import iconPlayPause from ":/media/controllers/playpause.png";      // png not svg because only I set the sizing!
-import iconPlay from ":/media/controllers/play.png";
-import iconPause from ":/media/controllers/pause.png";
+import { CONTROLLERS } from ":/media";
 
 
 
@@ -16,13 +13,6 @@ interface TimerInfo {
 	duration: number
 	onTogglePause: () => void
 	onExpire: () => void
-}
-
-const ICONS:Record<TimerState["status"],string> = {
-	idle: iconPlayPause,
-	running: iconPause,
-	paused: iconPlay,
-	stopped: iconPlayPause,
 }
 
 
@@ -67,7 +57,7 @@ export default function Timer( {state,duration,onTogglePause,onExpire}:TimerInfo
 					onClick={onTogglePause}
 					disabled={["idle","stopped"].includes(state.status)}
 				>
-					<img src={ICONS[state.status]}/>
+					<img src={CONTROLLERS["timer-"+state.status]}/>
 				</button>
 				{tooltipText && <span className="tooltip">{tooltipText}</span>}
 			</div>

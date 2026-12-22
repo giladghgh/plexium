@@ -4,13 +4,13 @@ import { useState , useEffect , useCallback } from "react";
 
 
 
+const MAX_TIMEOUT = 2_147_483_647;
+
+
 type FetchState<T> =
 	| { status:"loading" }
 	| { status:"error" ; error:Error }
 	| { status:"ready" ; delay:number ; data:T }     // delay = diff between server's and user's clocks
-
-
-const MAX_TIMEOUT = 2_147_483_647;
 
 
 function useFetch<T extends { now:number }>( path:string ) {

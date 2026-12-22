@@ -15,11 +15,11 @@ import {
 
 import { type GameProgress } from "../.common/api.shared.ts";
 
-import Odometer from "../.common/Odometer.tsx";
-
 import GameWrapper , { type GameProps } from "../.common/GameWrapper.tsx";
-
 import useProgress from "../.common/useProgress.ts";
+
+import Odometer from "../.common/Odometer.tsx";
+import CipherWheel from "./CipherWheel.tsx";
 
 import { CONTROLLERS } from ":/media";
 
@@ -132,6 +132,8 @@ function GameDecypher({ index , datum , until , found , delay }:GameProps<"decyp
 			</div>
 			
 			<div className="panel">
+				<CipherWheel disabled={progress.fin} />
+				
 				<form className={style.form} onSubmit={submit}>
 					<input
 						className={style.input}

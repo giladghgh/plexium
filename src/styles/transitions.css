@@ -1,4 +1,4 @@
-/* ── default ── */
+/* ── pages ── */
 
 main > :not(.decor) {
 	animation: page-in 0.3s ease-in-out both;
@@ -31,8 +31,7 @@ main > :not(.decor) {
 
 /* ── z-layering ── */
 
-::view-transition-group(*.sitename),
-::view-transition-group(*.navbar) {
+::view-transition-group(navbar) {
 	z-index: 3;
 }
 
@@ -50,7 +49,7 @@ main > :not(.decor) {
 
 ::view-transition-group(navbar) {
 	border-radius: 30px;
-	backdrop-filter: var(--filter-glass);
+	background: rgb(from var(--bg) r g b / 0.85);   /* tint instead of glass for smoother computation */
 }
 
 ::view-transition-group(*.surface),

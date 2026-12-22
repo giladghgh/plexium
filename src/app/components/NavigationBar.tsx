@@ -1,7 +1,7 @@
 import { type CSSProperties } from "react";
 import { Link , NavLink } from "react-router-dom";
 
-import { ICONS } from ":/media";
+import { LINKS } from ":/media";
 
 
 
@@ -26,7 +26,7 @@ export default function NavigationBar() {
 		<div className="nav-bar">
 			<div className="nav-group">
 				<NavLink className={navClass} to="/" end>
-					<NavIcon src={ICONS["home"]} to="home" />
+					<NavIcon src={LINKS["home"]} to="home" />
 				</NavLink>
 			</div>
 			
@@ -34,19 +34,19 @@ export default function NavigationBar() {
 			
 			<div className="nav-group">
 				<NavLink className={navClass} to="/latest">
-					<NavIcon src={ICONS["latest"]} fill={ICONS["latest-fill"]} to="latest" />
+					<NavIcon src={LINKS["latest"]} fill={LINKS["latest-fill"]} to="latest" />
 				</NavLink>
 				
 				<NavLink className={navClass} to="/all">
-					<NavIcon src={ICONS["all"]} fill={ICONS["all-fill"]} to="all" />
+					<NavIcon src={LINKS["all"]} fill={LINKS["all-fill"]} to="all" />
 				</NavLink>
 				
 				<NavLink className={navClass} to="/guidance">
-					<NavIcon src={ICONS["guidance"]} fill={ICONS["guidance-fill"]} to="guidance" />
+					<NavIcon src={LINKS["guidance"]} fill={LINKS["guidance-fill"]} to="guidance" />
 				</NavLink>
 				
 				<NavLink className={navClass} to="/about">
-					<NavIcon src={ICONS["about"]} fill={ICONS["about-fill"]} to="about" />
+					<NavIcon src={LINKS["about"]} fill={LINKS["about-fill"]} to="about" />
 				</NavLink>
 			</div>
 

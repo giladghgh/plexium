@@ -16,6 +16,9 @@
 	--bg: #14121b;
 	--fg: #ece9f4;
 	
+	--font-base: -apple-system,'Segoe UI',Roboto;
+	--font-tech: Consolas, monospace;
+	
 	--disabled: rgba(0.75,0.75,0.75,0.25);
 	--muted-light: #b3b0bf;
 	--muted: #9b97ab;

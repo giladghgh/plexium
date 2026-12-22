@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link , useLocation } from "react-router-dom";
 
 import { type Frequency } from ":/puzzles/meta.ts";
 import { type PuzzleDefinition } from ":/puzzles/registry.ts";
@@ -37,9 +37,12 @@ export function Potentialcard({ name , brief , frequency }:{ name:string , brief
 }
 
 export default function Puzzlecard({ puzzle }:{ puzzle:PuzzleDefinition }) {
+	const { pathname } = useLocation();
+	
 	return (
 		<Link
 			to={`/play/${puzzle.id}`}
+			state={{from:pathname}}
 			className="puzzlecard"
 			style={{viewTransitionName:`puzzlecard-${puzzle.id}`}}
 			viewTransition

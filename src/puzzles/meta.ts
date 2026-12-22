@@ -12,7 +12,7 @@ export interface PuzzleMeta {
 export const METAS = {
 	verbatim: {
 		title: "Verbatim",
-		brief: "Guess the secret word using letter and placement clues.",
+		brief: "Guess the secret word using letter clues.",
 		frequency: "daily",
 	},
 	// letterstorm: { ... },

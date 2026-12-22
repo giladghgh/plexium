@@ -32,11 +32,9 @@ export default function SearchBox({ value , onChange , placeholder="Search puzzl
 			<button
 				type="button"
 				className="search-button"
-				aria-label="Search"
-				aria-expanded={open}
 				onClick={expand}
 			>
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round">
 					<circle cx="10.5" cy="10.5" r="6.5"/>
 					<path d="M15.5 15.5 20 20"/>
 				</svg>
@@ -47,8 +45,6 @@ export default function SearchBox({ value , onChange , placeholder="Search puzzl
 				type="text"
 				className="search-input"
 				placeholder={placeholder}
-				aria-label={placeholder}
-				tabIndex={open ? 0 : -1}
 				value={value}
 				onChange={(e) => onChange(e.target.value)}
 				onKeyDown={(e) => { if (e.key === "Escape") collapse(); }}

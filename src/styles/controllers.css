@@ -15,16 +15,9 @@
 .countdown,
 .timer {
 	display: inline;
-	font-family: Consolas, monospace;
-	font-weight: 600;
-}
-
-.countdown {
-	font-size: 0.95rem;
-}
-
-.timer {
+	font-family: var(--font-tech), sans-serif;
 	font-size: 1.1rem;
+	font-weight: 600;
 }
 
 .controllers {
@@ -79,8 +72,7 @@
 	width: 2.5rem;
 	height: 2.5rem;
 	overflow: hidden;
-	transition-property: width, border-color;
-	transition-duration: 0.3s;
+	transition-duration: 0.1s;
 	
 	&.open {
 		width: 16rem;
@@ -89,7 +81,7 @@
 	
 	&:hover {
 		border-color: var(--accent);
-		transition-duration: 0.15s;
+		transition-duration: 0.1s;
 	}
 }
 

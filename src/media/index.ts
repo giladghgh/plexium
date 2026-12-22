@@ -4,6 +4,6 @@ function byName( files:Record<string,string> ) {
 	);
 }
 
-export const ICONS       = byName(import.meta.glob<string>("./links/*.png"       , { eager:true , import:"default" }));
+export const LINKS       = byName(import.meta.glob<string>("./links/*.png"       , { eager:true , import:"default" }));
 export const CONTROLLERS = byName(import.meta.glob<string>("./controllers/*.png" , { eager:true , import:"default" }));
 export const FLASH       = byName(import.meta.glob<string>("./flash/*.webp"  , { eager:true , import:"default" }));

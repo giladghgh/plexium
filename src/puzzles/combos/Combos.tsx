@@ -16,12 +16,11 @@ import {
 
 import { type GameProgress } from "../.common/api.shared.ts";
 
-import Odometer from "../.common/Odometer.tsx";
-
 import GameWrapper , { type GameProps } from "../.common/GameWrapper.tsx";
-
 import useProgress from "../.common/useProgress.ts";
-import useToast from "../.common/useToast.tsx";
+import useToast from "../.common/useToast.ts";
+
+import Odometer from "../.common/Odometer.tsx";
 
 import { CONTROLLERS } from ":/media";
 
