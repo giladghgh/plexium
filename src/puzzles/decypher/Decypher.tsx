@@ -21,8 +21,7 @@ import GameWrapper , { type GameProps } from "../.common/GameWrapper.tsx";
 
 import useProgress from "../.common/useProgress.ts";
 
-import iconSubmit from ":/media/controllers/submit-space.png";
-import iconSubmit_disabled from ":/media/controllers/submit-dimgrey.png";
+import { CONTROLLERS } from ":/media";
 
 import style from "./Decypher.module.css";
 
@@ -148,7 +147,7 @@ function GameDecypher({ index , datum , until , found , delay }:GameProps<"decyp
 						type="submit"
 						disabled={progress.fin}
 					>
-						<img src={progress.fin ? iconSubmit_disabled : iconSubmit}/>
+						<img src={progress.fin ? CONTROLLERS["submit-dimgrey"] : CONTROLLERS["submit-space"]}/>
 					</button>
 				</form>
 				

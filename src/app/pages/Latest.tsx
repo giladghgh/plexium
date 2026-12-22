@@ -14,7 +14,7 @@ export default function Latest() {
 	const [query,setQuery] = useState("");
 	
 	const q = query.trim().toLowerCase();
-	const shown = puzzles.filter((p) =>
+	const searchResults = puzzles.filter((p) =>
 		!q || [p.title , p.brief , p.frequency].some((s) => s.toLowerCase().includes(q))
 	);
 	
@@ -38,8 +38,8 @@ export default function Latest() {
 				</p>
 			</section>
 
-			<section className="puzzlecards">
-				{shown.map((p) => (
+			<section className="cards">
+				{searchResults.map((p) => (
 					<Puzzlecard
 						key={p.id}
 						puzzle={p}
@@ -47,7 +47,7 @@ export default function Latest() {
 				))}
 			</section>
 			
-			{shown.length === 0 && (
+			{searchResults.length === 0 && (
 				<p className="mute">Nothing matches "{query.trim()}".</p>
 			)}
 		</>

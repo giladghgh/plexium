@@ -1,0 +1,113 @@
+.label,
+.board,
+.split,
+.panel {
+	display: flow-root;
+}
+
+.label {
+	color: var(--muted);
+}
+
+.board {
+	margin: 3rem auto 3rem;
+}
+
+.split {
+	margin: 1rem 0 2.5rem;
+	
+	& hr {
+		border: var(--border);
+	}
+}
+
+.panel {
+	margin: 1rem auto 1rem;
+}
+
+.title {
+	margin: 0;
+	padding: 1.5rem 0 1rem;
+}
+
+.mini-title {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	border-bottom: var(--border);
+	
+	& > h3 {
+		color: var(--fg);
+		margin: 0.5rem 0;
+	}
+}
+
+.subtitle {
+	color: var(--muted);
+}
+
+.gap-1 {
+	height: 1rem;
+}
+
+.gap-2 {
+	height: 2rem;
+}
+
+.mute {
+	color: var(--muted);
+}
+
+.line {
+	display: inline;
+	text-decoration: line-through;
+}
+
+.bold {
+	display: inline;
+	font-weight: bold;
+}
+
+.link {
+	color: var(--muted-dark);
+	text-decoration: none;
+	
+	&:hover {
+		color: var(--muted-light);
+	}
+	
+	&:active {
+		color: var(--fg);
+	}
+}
+
+.next {
+	color: var(--muted);
+	font-size: 0.85rem;
+	text-align: center;
+	white-space: pre;
+	
+	&:before {
+		content: "\A";
+	}
+}
+
+.loading,
+.error {
+	display: flex;
+	justify-content: center;
+	color: var(--muted);
+	margin-top: 5rem;
+}
+
+.right {
+	color: var(--right);
+}
+
+.kinda {
+	color: var(--kinda);
+}
+
+.wrong {
+	color: var(--wrong);
+}

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-import Puzzlecard , { Puzzlepotential } from "../components/Puzzlecard.tsx";
+import Puzzlecard , { Potentialcard } from "../components/Puzzlecard.tsx";
 import Decor from "../components/Decor.tsx";
 
 import { puzzles } from ":/puzzles/registry.ts";
@@ -34,13 +34,13 @@ export default function Home() {
 			<div className="gap-2"/>
 			
 			<section>
-				<div className="section-head">
+				<div className="mini-title">
 					<h3>Available now</h3>
 					<Link to="/latest" className="link">
 						See latest →
 					</Link>
 				</div>
-				<div className="section-grid">
+				<div className="mini-cards">
 					<Puzzlecard puzzle={puzzles[0]}/>
 					<Puzzlecard puzzle={puzzles[1]}/>
 				</div>
@@ -49,16 +49,16 @@ export default function Home() {
 			<div className="gap-2"/>
 			
 			<section>
-				<div className="section-head">
+				<div className="mini-title">
 					<h3>Coming soon</h3>
 				</div>
-				<div className="section-grid">
-					<Puzzlepotential
+				<div className="mini-cards">
+					<Potentialcard
 						name="Paces"
 						brief="Morph one word to another using the fewest changes."
 						frequency="daily"
 					/>
-					<Puzzlepotential
+					<Potentialcard
 						name="Letterstorm"
 						brief="Complete as many word puzzles in a limited time."
 						frequency="weekly"
@@ -69,7 +69,7 @@ export default function Home() {
 			<div className="gap-2"/>
 			
 			<section>
-				<div className="section-head">
+				<div className="mini-title">
 					<h3>Get started</h3>
 					<Link to="/guidance" className="link">Further details →</Link>
 				</div>

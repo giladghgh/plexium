@@ -1,0 +1,47 @@
+.tooltipper {
+	position: relative;
+	display: inline-block;
+	
+	&:hover .tooltip {
+		visibility: visible;
+	}
+}
+
+.tooltip {
+	visibility: hidden;
+	position: absolute;
+	z-index: 1;
+	color: var(--fg);
+	background: black;
+	text-align: center;
+	font-size: 0.8rem;
+	border-radius: 15px;
+	bottom: 115%;
+	left: 50%;
+	padding: 0.15rem 35%;
+	transform: translate(-50%,0);
+}
+
+.toast {
+	position: fixed;
+	left: 50%;
+	bottom: 3rem;
+	translate: -50% 0;
+	z-index: 10;
+	
+	background: var(--card);
+	color: var(--wrong);
+	border: 1px solid var(--wrong);
+	border-radius: 999px;
+	box-shadow: var(--shadow-click-large);
+	padding: 1rem 1.5rem;
+	
+	animation: toast-in 2.5s ease forwards;
+	pointer-events: none;
+}
+@keyframes toast-in {
+	0%   { opacity: 0; transform: translateY(1rem); }
+	10%  { opacity: 1; transform: none; }
+	85%  { opacity: 1; }
+	100% { opacity: 0; }
+}

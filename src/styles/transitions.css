@@ -1,0 +1,107 @@
+/* ── default ── */
+
+main > :not(.decor) {
+	animation: page-in 0.3s ease-in-out both;
+}
+@keyframes page-in {
+	from {
+		opacity: 0;
+		translate: 0 0.25rem;
+	}
+}
+
+
+
+/* ── transition elements ── */
+
+.trans-surface {
+	position: fixed;
+	inset: 0;
+	visibility: hidden;                         /* only exists as the card's landing spot */
+	pointer-events: none;
+	view-transition-class: surface;
+}
+
+.trans-title   {
+	display: inline-block;
+	view-transition-class: title;
+}
+
+
+
+/* ── z-layering ── */
+
+::view-transition-group(*.sitename),
+::view-transition-group(*.navbar) {
+	z-index: 3;
+}
+
+::view-transition-group(*.title) {
+	z-index: 2;
+}
+
+::view-transition-group(*.surface) {
+	z-index: 1;
+}
+
+
+
+/* ── transition groups ── */
+
+::view-transition-group(navbar) {
+	border-radius: 30px;
+	backdrop-filter: var(--filter-glass);
+}
+
+::view-transition-group(*.surface),
+::view-transition-group(*.puzzlecard),
+::view-transition-group(*.title) {
+	animation-duration: 0.5s;
+	animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-image-pair(*.surface) {       /* draws box itself */
+	background: var(--card);
+	border: var(--border);
+	border-radius: 15px;
+	animation: surface-out 0.5s ease both;
+}
+@keyframes surface-out {
+	0%,50% { opacity: 1; }                      /* stays opaque for 50% of animation */
+	100%   { opacity: 0; }                      /* then fades out */
+}
+
+::view-transition-old(*.surface),
+::view-transition-new(*.surface) {              /* hides both screenshots so only animation shows */
+	display: none;
+}
+
+/* titles of the other cards get out of the way quickly */
+::view-transition-old(*.title):only-child {
+	animation: quick-out 0.12s ease both;
+}
+@keyframes quick-out {
+	to { opacity: 0; }
+}
+
+/* a card that's new on this page fades and rises in */
+::view-transition-new(*.puzzlecard):only-child {
+	animation: puzzlecard-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes puzzlecard-in {
+	from {
+		opacity: 0;
+		translate: 0 1rem;
+	}
+}
+
+/* a card that isn't on the next page fades away */
+::view-transition-old(*.puzzlecard):only-child {
+	animation: puzzlecard-out 0.2s ease-in both;
+}
+@keyframes puzzlecard-out {
+	to {
+		opacity: 0;
+		scale: 0.97;
+	}
+}

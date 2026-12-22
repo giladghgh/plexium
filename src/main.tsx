@@ -25,7 +25,6 @@ const pageRoutes:RouteObject[] = Object.entries(pages).map(([file,load]) => {
 		: { path:name , lazy };
 });
 
-
 const router = createBrowserRouter([
 	{
 		path: "/",

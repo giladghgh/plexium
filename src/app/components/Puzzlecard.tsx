@@ -26,9 +26,9 @@ export function FrequencySticker({ frequency }: { frequency:Frequency }) {
 	);
 }
 
-export function Puzzlepotential({ name , brief , frequency }:{ name:string , brief:string , frequency:Frequency }) {
+export function Potentialcard({ name , brief , frequency }:{ name:string , brief:string , frequency:Frequency }) {
 	return (
-		<div className="puzzlepotential">
+		<div className="potentialcard">
 			<h2>{name}</h2>
 			<p>{brief}</p>
 			<FrequencySticker frequency={frequency}/>
