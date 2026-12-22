@@ -34,7 +34,7 @@ export default function CipherWheel({ disabled }:{ disabled:boolean }) {
 			<div className="tooltipper">
 				<button
 					type="button"
-					className={`controller ${style.lock}`}
+					className={locked ? `controller ${style.lock}` : "controller"}
 					onMouseDown={(e) => e.preventDefault()}         // keeps the cursor in the answer box
 					onClick={() => setWheel({ shifts , locked:!locked })}
 					disabled={disabled}
@@ -114,7 +114,7 @@ function Strip({ index , shift , slide }:StripProps) {
 				if (e.key === "ArrowRight") slide(index,(s) => s+1);
 			}}
 		>
-			<div className={style.window}>
+			<div className={style.stripWindow}>
 				<div className={style.alphabet}>
 					{[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".repeat(3)].map((letter,i) => (
 						<span key={i}>{letter}</span>

@@ -47,7 +47,7 @@ export default function Timer( {state,duration,onTogglePause,onExpire}:TimerInfo
 	
 	return (
 		<>
-			<span className={remaining <= 30_000 && running ? "timer wrong" : "timer"}>
+			<span className={remaining <= 30_000 ? state.status === "paused" ? "timer mutest" : "timer wrong" : "timer"}>
 				{displayTimer(remaining)}
 			</span>
 			&nbsp;

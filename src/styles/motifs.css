@@ -58,6 +58,10 @@
 	color: var(--muted);
 }
 
+.mutest {
+	color: var(--mutest);
+}
+
 .line {
 	display: inline;
 	text-decoration: line-through;

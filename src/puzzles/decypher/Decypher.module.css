@@ -10,7 +10,7 @@
 .strip {                                        /* shared, so the wheel's letters always match the cipher's */
 	font-family: var(--font-tech), sans-serif;
 	font-size: 1.5rem;
-	letter-spacing: 0.5rem;
+	letter-spacing: 0.75rem;
 }
 
 .cipherText {
@@ -27,7 +27,7 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	gap: 0.75rem;
+	gap: 1rem;
 	margin-bottom: 2rem;
 }
 
@@ -44,15 +44,17 @@
 	background: var(--card);
 	border: var(--border);
 	border-radius: 15px;
+	font-size: 1.35rem;
 	cursor: grab;
 	touch-action: pan-y;                        /* sideways swipes slide the strip, vertical ones still scroll the page */
 	user-select: none;
-	transition: --shift 0.2s ease-out;
+	transition: 0.15s cubic-bezier(0.75,0,1,1), --shift 0.2s ease-out;
 	
 	&:hover,
 	.locked:has(.strip:hover) & {               /* when locked, both strips react as one */
 		border-color: var(--accent);
 		box-shadow: var(--shadow-hover);
+		transition-duration: 0.15s;
 	}
 	
 	&:focus-visible {
@@ -63,7 +65,7 @@
 	
 	&.gripped,
 	.locked:has(.gripped) & {
-		background: rgb(from var(--accent-dark) r g b / 0.25);
+		background: rgb(from var(--accent-dark) r g b / 0.35);
 		border-color: var(--accent);
 		box-shadow: var(--shadow-click);
 		cursor: grabbing;
@@ -77,42 +79,26 @@
 	}
 }
 
-.window {
+.stripWindow {
 	width: round(down, 100%, 1ch + 0.5rem);     /* as many whole letters as fit in the strip */
 	margin: 0 auto;
 	overflow: hidden;
 }
 
+.lock {
+	background: var(--accent);
+}
+
 .alphabet {
 	display: flex;
 	width: max-content;                         /* three alphabets, so there's always another letter to slide in */
-	margin-left: calc(0.5rem / 2);      /* letter-spacing only goes after a letter: this centres them */
+	margin-left: calc(0.5rem / 2);              /* letter-spacing only goes after a letter: this centres them */
 	line-height: 3.5rem;
 	transform: translateX(calc((mod(var(--shift), 26) / 26 - 1) * 100% / 3));       /* 100% / 3 = one whole alphabet */
 	
 	& span:nth-child(26n+1) {                   /* A */
 		color: var(--accent);
 		font-weight: 700;
-	}
-}
-
-.wheel .lock {
-	margin: 0;                                  /* drops .controller's bottom margin, so it's truly centred */
-}
-
-.locked .lock {
-	background: var(--accent);
-	
-	&:hover {
-		background: var(--accent-up);
-	}
-	
-	&:active {
-		background: var(--accent-dark);
-	}
-	
-	&:disabled {
-		background: var(--plaque);
 	}
 }
 
@@ -132,7 +118,7 @@
 	font-family: inherit;
 	font-size: inherit;
 	text-transform: inherit;
-	letter-spacing: 0.5rem;
+	letter-spacing: 0.75rem;
 	padding: 1rem;
 	width: 100%;
 	caret-color: var(--fg);
