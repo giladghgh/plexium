@@ -72,7 +72,7 @@
 	width: 2.5rem;
 	height: 2.5rem;
 	overflow: hidden;
-	transition-duration: 0.1s;
+	transition-duration: 0.15s;         /* closing animation */
 	
 	&.open {
 		width: 16rem;
@@ -81,7 +81,7 @@
 	
 	&:hover {
 		border-color: var(--accent);
-		transition-duration: 0.1s;
+		transition-duration: 0.2s;     /* opening animation */
 	}
 }
 
