@@ -39,8 +39,7 @@ export function Potentialcard({ name , brief , frequency }:{ name:string , brief
 	)
 }
 
-export default function Puzzlecard({ puzzle , progress }:{ puzzle:PuzzleDefinition ; progress?:GameProgressSummary[keyof GameProgressSummary] }) {
-	const { pathname } = useLocation();
+export default function Puzzlecard({ puzzle , progress , loading=false }:{ puzzle:PuzzleDefinition ; progress?:GameProgressSummary[keyof GameProgressSummary] ; loading?:boolean }) {	const { pathname } = useLocation();
 	
 	return (
 		<div className="card-holder">
@@ -56,9 +55,11 @@ export default function Puzzlecard({ puzzle , progress }:{ puzzle:PuzzleDefiniti
 						{puzzle.title}
 					</span>
 				</h2>
-				{progress?.fin
-					? <Countdown until={Date.now() + msToReset(puzzle.frequency)} delay={0}/>
-					: <p>{progress ? <i>Pick up where you left off.</i> : puzzle.brief}</p>
+				{loading
+					? <p className="fetching">{puzzle.brief}</p>
+					: progress?.fin
+						? <Countdown until={Date.now() + msToReset(puzzle.frequency)} delay={0}/>
+						: <p>{progress ? <i>Pick up where you left off.</i> : puzzle.brief}</p>
 				}
 				<FrequencySticker frequency={puzzle.frequency}/>
 			</Link>

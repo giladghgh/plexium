@@ -44,8 +44,16 @@ export default function Home() {
 					</Link>
 				</div>
 				<div className="mini-cards">
-					<Puzzlecard puzzle={puzzles[0]} progress={progress[puzzles[0].id]}/>
-					<Puzzlecard puzzle={puzzles[1]} progress={progress[puzzles[1].id]}/>
+					<Puzzlecard
+						puzzle={puzzles[0]}
+						progress={progress?.[puzzles[0].id]}
+						loading={!progress}
+					/>
+					<Puzzlecard
+						puzzle={puzzles[1]}
+						progress={progress?.[puzzles[1].id]}
+						loading={!progress}
+					/>
 				</div>
 			</section>
 			

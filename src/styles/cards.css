@@ -79,10 +79,14 @@
 		transition-duration: 0.1s;
 		transform: scale(0.99);
 	}
+	
+	& .fetching {
+		visibility: hidden;                         /* takes up the description's space, but shows nothing */
+	}
 }
 
 /* puzzlecard with game started (finished or not) */
-.puzzlecard:is(.done, .started) {
+.puzzlecard:is(.done,.started) {
 	--fold: 1.5rem;
 	--flap: color-mix(in srgb, var(--accent) 40%, var(--plaque));          /* in progress */
 	position: relative;

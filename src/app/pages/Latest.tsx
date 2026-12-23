@@ -47,7 +47,8 @@ export default function Latest() {
 					<Puzzlecard
 						key={p.id}
 						puzzle={p}
-						progress={progress[p.id]}
+						progress={progress?.[p.id]}
+						loading={!progress}
 					/>
 				))}
 			</section>
