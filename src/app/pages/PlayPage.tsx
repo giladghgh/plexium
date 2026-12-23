@@ -22,10 +22,20 @@ export default function PlayPage() {
 	
 	if (!puzzle) {
 		return (
-			<div>
-				<h1>Hmm, that puzzle doesn't seem to exist.</h1>
-				<Link to="/" className="link">← Let's go home.</Link>
-			</div>
+			<>
+				{/*<Decor flash={[*/}
+				{/*	{ name:"questionmark2" , size:10 , side:"left" , top:55 , offset:5 },*/}
+				{/*	{ name:"questionmark2" , size:8 , side:"right" , top:15 , offset:1 , angle:35 },*/}
+				{/*	{ name:"questionmark1" , size:4 , side:"right" , top:80 , offset:15 , angle:-655 },*/}
+				{/*	{ name:"questionmark2" , size:3 , side:"left" , top:8 , offset:11 , angle:-10 },*/}
+				{/*	{ name:"questionmark1" , size:3 , side:"left" , top:40 , offset:40 , angle:-35 },*/}
+				{/*]} />*/}
+				
+				<section>
+					<h1 className="title">Hmm, that puzzle doesn't seem to exist.</h1>
+					<Link to="/" className="link">← Let's go home.</Link>
+				</section>
+			</>
 		)
 	}
 	

@@ -1,3 +1,10 @@
+@property --fold {                              /* registered so the fold can animate */
+	syntax: "<length>";
+	inherits: true;                             /* so the flap (::before) can size itself from it */
+	initial-value: 0px;
+}
+
+
 .cards {
 	display: grid;
 	gap: 1rem;
@@ -10,6 +17,34 @@
 	padding: 1rem;
 }
 
+.card-holder {                                  /* wraps every puzzle card */
+	& > .puzzlecard {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		
+		& > p {
+			margin-bottom: 0.75rem;                 /* keeps the usual gap above the sticker */
+		}
+		
+		& > .frequency-sticker {
+			align-self: flex-start;                 /* stays pill-sized instead of stretching full width */
+			margin-top: auto;                       /* takes up any spare space above it, so it sits at the bottom */
+		}
+	}
+	
+	/* a folded card's clipped corner would cut off its own shadow, so the holder casts it instead */
+	&:has(> .done, > .started) {
+		filter: drop-shadow(var(--shadow-plain));
+		transition-duration: 0.1s;
+		
+		&:hover {
+			filter: drop-shadow(var(--shadow-hover));
+		}
+	}
+}
+
+/* plain puzzlecard, game not started yet */
 .puzzlecard {
 	color: var(--fg);
 	background: var(--card);
@@ -34,7 +69,7 @@
 	&:hover {
 		border-color: var(--accent);
 		box-shadow: var(--shadow-hover);
-		transition-duration: 0.15s;
+		transition-duration: 0.1s;
 	}
 	
 	&:active {
@@ -43,6 +78,69 @@
 		box-shadow: var(--shadow-click-large);
 		transition-duration: 0.1s;
 		transform: scale(0.99);
+	}
+}
+
+/* puzzlecard with game started (finished or not) */
+.puzzlecard:is(.done, .started) {
+	--fold: 1.5rem;
+	--flap: color-mix(in srgb, var(--accent) 40%, var(--plaque));          /* in progress */
+	position: relative;
+	box-shadow: none;
+	clip-path: polygon(var(--fold) 0, 100% 0, 100% 100%, 0 100%, 0 var(--fold));
+	transition-property: all, --fold;
+	transition-duration: 0.1s, 0.1s;
+	
+	/* the folded-down corner: a triangle mirroring the piece cut away */
+	&::before {
+		content: "";
+		position: absolute;
+		top: -1px;                              /* line up with the outside of the border */
+		left: -1px;
+		width: var(--fold);
+		height: var(--fold);
+		background: linear-gradient(135deg, transparent 50%, var(--flap) 50%);
+		border-bottom-right-radius: 3px;
+		filter: drop-shadow(1px 1px 2px rgb(0 0 0 / 0.5));
+		z-index: 1;                             /* lies on top of the card's text, like real folded paper */
+	}
+	
+	&:hover {
+		--fold: 2.25rem;
+		border-color: var(--accent);
+		box-shadow: var(--shadow-hover);
+		transition-duration: 0.1s;
+	}
+}
+
+/* puzzlecard with game finished: dimmed, with a countdown to the next puzzle */
+.puzzlecard.done {
+	--flap: color-mix(in srgb, var(--wrong) 35%, var(--plaque));           /* failed */
+	filter: brightness(0.75) saturate(0.75);
+	
+	&.won {
+		--flap: color-mix(in srgb, var(--right) 45%, var(--plaque));       /* solved */
+	}
+	
+	&:hover {
+		border-color: rgb(from dimgrey r g b / 0.35);                      /* same as .potentialcard */
+		box-shadow: var(--shadow-hover);
+		transition-duration: 0.1s;
+	}
+	
+	&:active {
+		background: var(--card);
+		filter: brightness(0.7) saturate(0.7);
+	}
+	
+	& .next {                                   /* the countdown, in place of the description */
+		font-size: 1rem;
+		text-align: left;
+		white-space: normal;
+		
+		&::before {
+			content: none;
+		}
 	}
 }
 
@@ -69,7 +167,7 @@
 	
 	&:hover {
 		border-color: rgb(from dimgrey r g b / 0.35);
-		transition-duration: 0.15s;
+		transition-duration: 0.1s;
 	}
 }
 

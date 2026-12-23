@@ -4,7 +4,6 @@ import { useState , useEffect , useCallback } from "react";
 
 
 
-/* TODO: show toast maths using Consolas */
 export default function useToast( ms=2000 ) {
 	const [toast,setToast] = useState<{ text:string ; id:number }|null>(null);
 	

@@ -2,6 +2,9 @@ import { Link , useLocation } from "react-router-dom";
 
 import { type Frequency } from ":/puzzles/meta.ts";
 import { type PuzzleDefinition } from ":/puzzles/registry.ts";
+import { type GameProgressSummary } from ":/puzzles/.common/api.shared.ts";
+import Countdown from ":/puzzles/.common/Countdown.tsx";
+import { msToReset } from ":/puzzles/.common/CountdownLogic.ts";
 
 
 
@@ -36,25 +39,29 @@ export function Potentialcard({ name , brief , frequency }:{ name:string , brief
 	)
 }
 
-export default function Puzzlecard({ puzzle }:{ puzzle:PuzzleDefinition }) {
+export default function Puzzlecard({ puzzle , progress }:{ puzzle:PuzzleDefinition ; progress?:GameProgressSummary[keyof GameProgressSummary] }) {
 	const { pathname } = useLocation();
 	
 	return (
-		<Link
-			to={`/play/${puzzle.id}`}
-			state={{from:pathname}}
-			className="puzzlecard"
-			style={{viewTransitionName:`puzzlecard-${puzzle.id}`}}
-			viewTransition
-		>
-			<h2>
-				<span className="trans-title" style={{viewTransitionName:`title-${puzzle.id}`}}>
-					{puzzle.title}
-				</span>
-			</h2>
-			<p>{puzzle.brief}</p>
-			<FrequencySticker frequency={puzzle.frequency}/>
-		</Link>
+		<div className="card-holder">
+			<Link
+				to={`/play/${puzzle.id}`}
+				state={{from:pathname}}
+				className={["puzzlecard" , progress && (progress.fin ? "done" : "started") , progress?.win && "won"].filter(Boolean).join(" ")}
+				style={{viewTransitionName:`puzzlecard-${puzzle.id}`}}
+				viewTransition
+			>
+				<h2>
+					<span className="trans-title" style={{viewTransitionName:`title-${puzzle.id}`}}>
+						{puzzle.title}
+					</span>
+				</h2>
+				{progress?.fin
+					? <Countdown until={Date.now() + msToReset(puzzle.frequency)} delay={0}/>
+					: <p>{progress ? <i>Pick up where you left off.</i> : puzzle.brief}</p>
+				}
+				<FrequencySticker frequency={puzzle.frequency}/>
+			</Link>
+		</div>
 	);
 }
-

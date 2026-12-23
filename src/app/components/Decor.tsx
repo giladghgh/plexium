@@ -11,7 +11,7 @@ const BLUR_RATE = 0.4;      // px of blur per rem less than SHARP_REM
 
 // floating physics: each flash is a body pushed by a slowly changing current and slowed by drag,
 // free to roam the whole window; near the edges a soft cushion turns it back, and the edge itself is a hard wall
-const CURRENT = 1;          // strength of the current (px/s²); bigger = faster roaming
+const CURRENT = 0.25;       // strength of the current (px/s²); bigger = faster roaming
 const LIFT    = 1.4;        // vertical currents are this much stronger, like rising and sinking wax
 const TORQUE  = 0.5;        // strength of the turning current (deg/s²)
 const SWAY    = 25;         // seconds a current lasts before it has mostly changed direction
@@ -21,6 +21,10 @@ const WALL    = 4;          // push-back per px into the cushion (per s²); bigg
 const BOUNCE  = 0.4;        // speed kept when a flash does reach the edge itself and rebounds
 const EDGE    = 0.35;       // fraction of a flash allowed past the window edge (0 = always fully on screen)
 const TILT    = 0;          // pull back towards the flash's set angle (per s²), so it sways rather than spins
+
+
+// one vector of movement: position, velocity, and force
+type Axis = { p:number , v:number , f:number };
 
 type Flash = {
 	name     : string,
@@ -32,9 +36,6 @@ type Flash = {
 	opacity? : number,
 	blur?    : number,
 };
-
-// one vector of movement: position, velocity, and force
-type Axis = { p:number , v:number , f:number };
 
 
 // random number from a bell curve around 0 (mostly between -2 and 2)

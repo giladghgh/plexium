@@ -5,11 +5,14 @@ import Decor from "../components/Decor.tsx";
 
 import { puzzles } from ":/puzzles/registry.ts";
 
+import useProgressSummary from ":/puzzles/.common/useProgressSummary.ts";
 
 
 
 
 export default function Home() {
+	const progress = useProgressSummary();
+	
 	return (
 		<>
 			<Decor flash={[
@@ -41,8 +44,8 @@ export default function Home() {
 					</Link>
 				</div>
 				<div className="mini-cards">
-					<Puzzlecard puzzle={puzzles[0]}/>
-					<Puzzlecard puzzle={puzzles[1]}/>
+					<Puzzlecard puzzle={puzzles[0]} progress={progress[puzzles[0].id]}/>
+					<Puzzlecard puzzle={puzzles[1]} progress={progress[puzzles[1].id]}/>
 				</div>
 			</section>
 			

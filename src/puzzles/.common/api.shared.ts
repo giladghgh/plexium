@@ -38,6 +38,9 @@ export interface GameProgress {
 	win: boolean
 }
 
+// used by puzzlecards
+export type GameProgressSummary = Partial<Record<idPuzzle,Pick<GameProgress,"fin"|"win">>>
+
 /** Metadata about a specific game (i.e. one instance of a puzzle) **/
 export interface GameMetadata<P extends idPuzzle> {
 	index: number

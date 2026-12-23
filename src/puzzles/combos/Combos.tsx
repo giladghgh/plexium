@@ -25,6 +25,7 @@ import Odometer from "../.common/Odometer.tsx";
 import { CONTROLLERS } from ":/media";
 
 import style from "./Combos.module.css";
+import Decor from ":/app/components/Decor.tsx";
 
 
 

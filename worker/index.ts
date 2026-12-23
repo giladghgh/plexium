@@ -1,4 +1,4 @@
-import { METAS , isPuzzleId , type Frequency , type idPuzzle } from "../src/puzzles/meta.ts";
+import { PUZZLE_IDS , METAS , isPuzzleId , type Frequency , type idPuzzle } from "../src/puzzles/meta.ts";
 
 import { msToReset } from "../src/puzzles/.common/CountdownLogic.ts";
 import {
@@ -6,7 +6,7 @@ import {
 	today , pick ,
 } from "../src/puzzles/.common/iteration.shared.ts";
 
-import type { Datums , GameMetadata , GameProgress , SaveProgressResponse } from "../src/puzzles/.common/api.shared.ts";
+import type { Datums , GameMetadata , GameProgress , GameProgressSummary , SaveProgressResponse } from "../src/puzzles/.common/api.shared.ts";
 
 import dataVerbatim from "../src/puzzles/verbatim/data.json";
 import dataDecypher from "../src/puzzles/decypher/data.json";
@@ -142,6 +142,24 @@ async function fetchPuzzle( request:Request , env:Env , player:Player , puzzle:s
 }
 
 
+/** /api/progress **/
+async function fetchProgress( request:Request , env:Env , player:Player ):Promise<Response> {
+	if (request.method !== "GET") return new Response("API endpoint unsuccessful at progress",{status:404})
+	
+	// GET /api/progress  →  this player's finished/won state in every puzzle's current game
+	const games = PUZZLE_IDS.map((puzzle) => ({ puzzle , index:indexOf(PUZZLES[puzzle].frequency) }));
+	const { results } = await env.DB
+		.prepare(`SELECT puzzle , state FROM progress WHERE player = ? AND (${games.map(() => "(puzzle = ? AND iteration = ?)").join(" OR ")})`)
+		.bind(player.id , ...games.flatMap((g) => [g.puzzle , g.index]))
+		.all<{ puzzle:idPuzzle ; state:string }>();
+	
+	return reply(Object.fromEntries(results.map((row) => {
+		const { fin , win } = JSON.parse(row.state) as GameProgress;
+		return [row.puzzle , { fin , win }]
+	})) satisfies GameProgressSummary)
+}
+
+
 export default {
 	async fetch( request:Request , env:Env ):Promise<Response> {
 		const url = new URL(request.url);                       // e.g. /api/puzzle/decypher/[action]
@@ -154,6 +172,8 @@ export default {
 		switch (limb) {
 			case "puzzle":
 				return withPlayer( await fetchPuzzle(request,env,player,puzzle,action) , player );
+			case "progress":
+				return withPlayer( await fetchProgress(request,env,player) , player );
 			default:
 				break;
 		}

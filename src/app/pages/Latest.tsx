@@ -6,6 +6,8 @@ import Decor from ":/app/components/Decor.tsx";
 
 import { puzzles } from ":/puzzles/registry.ts";
 
+import useProgressSummary from ":/puzzles/.common/useProgressSummary.ts";
+
 
 
 
@@ -18,11 +20,13 @@ export default function Latest() {
 		!q || [p.title , p.brief , p.frequency].some((s) => s.toLowerCase().includes(q))
 	);
 	
+	const progress = useProgressSummary();
+	
 	return (
 		<>
 			<Decor flash={[
 				{ name:"maze1" , size:10 , side:"right" , top:55 , offset:3 },
-				{ name:"abacus2" , size:12 , side:"left" , top:65 , angle:-35 },
+				{ name:"puzzle4" , size:12 , side:"left" , top:65 , angle:-35 },
 				{ name:"die1" , size:10 , side:"left" , top:3 , offset:15 , angle:25 },
 			]} />
 			
@@ -43,6 +47,7 @@ export default function Latest() {
 					<Puzzlecard
 						key={p.id}
 						puzzle={p}
+						progress={progress[p.id]}
 					/>
 				))}
 			</section>

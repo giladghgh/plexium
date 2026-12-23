@@ -1,37 +1,537 @@
 [
   {
     "plain":"Curiosity killed the cat"
-    ,"shift":3
-    ,"hint":"Think of Julius Caesar's favourite shift."
+  ,"shift":3
+  ,"hint":"Think of Julius Caesar's favourite shift."
   },
   {
     "plain":"A stitch in time saves nine"
-    ,"shift":5
-    ,"hint":"The shortest word is a single letter."
+  ,"shift":5
+  ,"hint":"The shortest word is a single letter."
   },
   {
     "plain":"Actions speak louder than words"
-    ,"shift":7
-    ,"hint":"Look for repeated letters to find common words."
+  ,"shift":7
+  ,"hint":"Look for repeated letters to find common words."
   },
   {
     "plain":"Every cloud has a silver lining"
-    ,"shift":4
-    ,"hint":"The first word starts with E."
+  ,"shift":4
+  ,"hint":"The first word starts with E."
   },
   {
     "plain":"The early bird catches the worm"
-    ,"shift":9
-    ,"hint":"Two words are identical: THE."
+  ,"shift":9
+  ,"hint":"Two words are identical: THE."
   },
   {
     "plain":"Better late than never"
-    ,"shift":2
-    ,"hint":"A very small shift this time."
+  ,"shift":2
+  ,"hint":"A very small shift this time."
   },
   {
     "plain":"Practice makes perfect"
-    ,"shift":11
-    ,"hint":"Look at the double letter in the middle word."
+  ,"shift":11
+  ,"hint":"Look at the double letter in the middle word."
+  },
+  {
+    "plain":"Make hay while the sun shines"
+  ,"shift":4
+  ,"hint":"A farmer's guide to good timing."
+  },
+  {
+    "plain":"The pen is mightier than the sword"
+  ,"shift":2
+  ,"hint":"Two weapons, and one of them uses ink."
+  },
+  {
+    "plain":"Over the moon"
+  ,"shift":10
+  ,"hint":"Delighted, and very high up."
+  },
+  {
+    "plain":"Butter someone up"
+  ,"shift":13
+  ,"hint":"Flattery, spread thickly."
+  },
+  {
+    "plain":"Many hands make light work"
+  ,"shift":6
+  ,"hint":"Teamwork, in five words."
+  },
+  {
+    "plain":"Every dog has its day"
+  ,"shift":25
+  ,"hint":"Everyone's turn comes, even the pets'."
+  },
+  {
+    "plain":"The ball is in your court"
+  ,"shift":1
+  ,"hint":"Your move, says the tennis player."
+  },
+  {
+    "plain":"Great minds think alike"
+  ,"shift":9
+  ,"hint":"Often said when two people have the same idea."
+  },
+  {
+    "plain":"Do not judge a book by its cover"
+  ,"shift":19
+  ,"hint":"Librarians should know this one."
+  },
+  {
+    "plain":"You cannot have your cake and eat it too"
+  ,"shift":14
+  ,"hint":"Dessert's great dilemma."
+  },
+  {
+    "plain":"Two peas in a pod"
+  ,"shift":11
+  ,"hint":"A very similar pair of vegetables."
+  },
+  {
+    "plain":"A storm in a teacup"
+  ,"shift":15
+  ,"hint":"A big fuss over a very small drink."
+  },
+  {
+    "plain":"Slow and steady wins the race"
+  ,"shift":7
+  ,"hint":"Ask the tortoise."
+  },
+  {
+    "plain":"Two heads are better than one"
+  ,"shift":24
+  ,"hint":"It starts and ends with a number."
+  },
+  {
+    "plain":"Hit the nail on the head"
+  ,"shift":17
+  ,"hint":"Exactly right, says the carpenter."
+  },
+  {
+    "plain":"The apple does not fall far from the tree"
+  ,"shift":21
+  ,"hint":"Family resemblance, by way of the orchard."
+  },
+  {
+    "plain":"Raining cats and dogs"
+  ,"shift":5
+  ,"hint":"Very wet weather, very odd contents."
+  },
+  {
+    "plain":"Where there is a will there is a way"
+  ,"shift":22
+  ,"hint":"Determination finds a route."
+  },
+  {
+    "plain":"A leopard cannot change its spots"
+  ,"shift":20
+  ,"hint":"Nature is hard to alter."
+  },
+  {
+    "plain":"Too many cooks spoil the broth"
+  ,"shift":12
+  ,"hint":"Trouble in a crowded kitchen."
+  },
+  {
+    "plain":"When the cat is away the mice will play"
+  ,"shift":3
+  ,"hint":"What happens when nobody is in charge."
+  },
+  {
+    "plain":"Back to the drawing board"
+  ,"shift":16
+  ,"hint":"The plan failed, so sketch another."
+  },
+  {
+    "plain":"Rome was not built in a day"
+  ,"shift":23
+  ,"hint":"A lesson in patience from an ancient city."
+  },
+  {
+    "plain":"Easy come easy go"
+  ,"shift":18
+  ,"hint":"One word appears twice in only four."
+  },
+  {
+    "plain":"Never put off until tomorrow what you can do today"
+  ,"shift":8
+  ,"hint":"Procrastinators, take note."
+  },
+  {
+    "plain":"And they all lived happily ever after"
+  ,"shift":13
+  ,"hint":"How many a story ends."
+  },
+  {
+    "plain":"If at first you do not succeed try try again"
+  ,"shift":21
+  ,"hint":"One word appears twice in a row."
+  },
+  {
+    "plain":"Elementary my dear Watson"
+  ,"shift":6
+  ,"hint":"A detective is credited with this, though he never quite says it in the books."
+  },
+  {
+    "plain":"The elephant in the room"
+  ,"shift":15
+  ,"hint":"A large thing that nobody will mention."
+  },
+  {
+    "plain":"Piece of cake"
+  ,"shift":19
+  ,"hint":"Something very easy, and sweet too."
+  },
+  {
+    "plain":"Plenty more fish in the sea"
+  ,"shift":10
+  ,"hint":"Consolation from the coast."
+  },
+  {
+    "plain":"Under the weather"
+  ,"shift":2
+  ,"hint":"Feeling a bit poorly."
+  },
+  {
+    "plain":"Kill two birds with one stone"
+  ,"shift":14
+  ,"hint":"Numbers appear twice in this efficient phrase."
+  },
+  {
+    "plain":"Time is money"
+  ,"shift":3
+  ,"hint":"Three short words from a busy office."
+  },
+  {
+    "plain":"The proof of the pudding is in the eating"
+  ,"shift":12
+  ,"hint":"You will have to taste it to be sure."
+  },
+  {
+    "plain":"Cost an arm and a leg"
+  ,"shift":24
+  ,"hint":"A painfully high price."
+  },
+  {
+    "plain":"A penny for your thoughts"
+  ,"shift":7
+  ,"hint":"A cheap way to ask what someone is thinking."
+  },
+  {
+    "plain":"Straight from the horse's mouth"
+  ,"shift":20
+  ,"hint":"News from the most reliable source, with four legs."
+  },
+  {
+    "plain":"A picture is worth a thousand words"
+  ,"shift":8
+  ,"hint":"The first word is a single letter."
+  },
+  {
+    "plain":"Knowledge is power"
+  ,"shift":22
+  ,"hint":"Three words that any library would agree with."
+  },
+  {
+    "plain":"It never rains but it pours"
+  ,"shift":18
+  ,"hint":"Troubles arrive all at once. Bring an umbrella."
+  },
+  {
+    "plain":"Strike while the iron is hot"
+  ,"shift":1
+  ,"hint":"A blacksmith's guide to good timing."
+  },
+  {
+    "plain":"Out of sight out of mind"
+  ,"shift":9
+  ,"hint":"The first two words come round again."
+  },
+  {
+    "plain":"When in Rome do as the Romans do"
+  ,"shift":25
+  ,"hint":"Advice for a well-mannered traveller."
+  },
+  {
+    "plain":"Home is where the heart is"
+  ,"shift":11
+  ,"hint":"One word appears twice, and it has two letters."
+  },
+  {
+    "plain":"Once upon a time"
+  ,"shift":17
+  ,"hint":"How many a story begins."
+  },
+  {
+    "plain":"Take it with a pinch of salt"
+  ,"shift":4
+  ,"hint":"Season that story with a little doubt."
+  },
+  {
+    "plain":"Better safe than sorry"
+  ,"shift":23
+  ,"hint":"Caution beats regret."
+  },
+  {
+    "plain":"Back to square one"
+  ,"shift":16
+  ,"hint":"Start again, and there is a number at the end."
+  },
+  {
+    "plain":"Burning the midnight oil"
+  ,"shift":5
+  ,"hint":"Working late, before electric light."
+  },
+  {
+    "plain":"Two wrongs do not make a right"
+  ,"shift":12
+  ,"hint":"Moral arithmetic."
+  },
+  {
+    "plain":"The tip of the iceberg"
+  ,"shift":25
+  ,"hint":"There is much more below the surface."
+  },
+  {
+    "plain":"Curiouser and curiouser"
+  ,"shift":20
+  ,"hint":"A famous remark from Wonderland."
+  },
+  {
+    "plain":"In a nutshell"
+  ,"shift":13
+  ,"hint":"Three words for keeping things brief."
+  },
+  {
+    "plain":"Let sleeping dogs lie"
+  ,"shift":4
+  ,"hint":"Some things are best not disturbed."
+  },
+  {
+    "plain":"A drop in the ocean"
+  ,"shift":21
+  ,"hint":"A tiny part of something enormous."
+  },
+  {
+    "plain":"Spill the beans"
+  ,"shift":1
+  ,"hint":"Reveal a secret, and make a mess."
+  },
+  {
+    "plain":"Honesty is the best policy"
+  ,"shift":6
+  ,"hint":"Truthful advice."
+  },
+  {
+    "plain":"Break a leg"
+  ,"shift":22
+  ,"hint":"A strange way to wish an actor luck."
+  },
+  {
+    "plain":"An apple a day keeps the doctor away"
+  ,"shift":7
+  ,"hint":"Fruit as preventive medicine."
+  },
+  {
+    "plain":"Time heals all wounds"
+  ,"shift":14
+  ,"hint":"The slowest medicine there is."
+  },
+  {
+    "plain":"Good things come to those who wait"
+  ,"shift":16
+  ,"hint":"A reward for the patient."
+  },
+  {
+    "plain":"The grass is always greener on the other side"
+  ,"shift":10
+  ,"hint":"Envy, as seen over a fence."
+  },
+  {
+    "plain":"You cannot teach an old dog new tricks"
+  ,"shift":17
+  ,"hint":"Habits are hard to change, especially with four legs."
+  },
+  {
+    "plain":"Do not count your chickens before they hatch"
+  ,"shift":19
+  ,"hint":"Farmyard advice on overconfidence."
+  },
+  {
+    "plain":"Necessity is the mother of invention"
+  ,"shift":8
+  ,"hint":"Need gives birth to new ideas."
+  },
+  {
+    "plain":"Hold your horses"
+  ,"shift":24
+  ,"hint":"Three words asking you to be patient."
+  },
+  {
+    "plain":"Let the cat out of the bag"
+  ,"shift":15
+  ,"hint":"A secret escapes, and it has whiskers."
+  },
+  {
+    "plain":"Barking up the wrong tree"
+  ,"shift":2
+  ,"hint":"A hound has made a mistake."
+  },
+  {
+    "plain":"Time flies when you are having fun"
+  ,"shift":23
+  ,"hint":"The clock speeds up on a good day."
+  },
+  {
+    "plain":"Do not look a gift horse in the mouth"
+  ,"shift":3
+  ,"hint":"Accept a present politely."
+  },
+  {
+    "plain":"Absence makes the heart grow fonder"
+  ,"shift":18
+  ,"hint":"Being apart is not all bad."
+  },
+  {
+    "plain":"Laughter is the best medicine"
+  ,"shift":9
+  ,"hint":"A prescription from a comedian."
+  },
+  {
+    "plain":"Burning the candle at both ends"
+  ,"shift":11
+  ,"hint":"An exhausting way to use wax."
+  },
+  {
+    "plain":"Look before you leap"
+  ,"shift":5
+  ,"hint":"Think first, jump later."
+  },
+  {
+    "plain":"All the world is a stage"
+  ,"shift":23
+  ,"hint":"Shakespeare compares life to the theatre."
+  },
+  {
+    "plain":"Where there is smoke there is fire"
+  ,"shift":4
+  ,"hint":"Two words each appear twice."
+  },
+  {
+    "plain":"Haste makes waste"
+  ,"shift":15
+  ,"hint":"The first and last words rhyme."
+  },
+  {
+    "plain":"Birds of a feather flock together"
+  ,"shift":2
+  ,"hint":"Similar creatures keep each other company."
+  },
+  {
+    "plain":"Do not put all your eggs in one basket"
+  ,"shift":17
+  ,"hint":"A fragile way to talk about risk."
+  },
+  {
+    "plain":"Reach for the stars"
+  ,"shift":22
+  ,"hint":"Aim very, very high."
+  },
+  {
+    "plain":"All that glitters is not gold"
+  ,"shift":13
+  ,"hint":"Appearances can be deceiving."
+  },
+  {
+    "plain":"Ignorance is bliss"
+  ,"shift":10
+  ,"hint":"Only three words, and knowing less is the point."
+  },
+  {
+    "plain":"To be or not to be that is the question"
+  ,"shift":5
+  ,"hint":"A prince of Denmark thinks aloud."
+  },
+  {
+    "plain":"The calm before the storm"
+  ,"shift":1
+  ,"hint":"A quiet moment, but not for long."
+  },
+  {
+    "plain":"The icing on the cake"
+  ,"shift":11
+  ,"hint":"A sweet finishing touch."
+  },
+  {
+    "plain":"Do not cry over spilt milk"
+  ,"shift":7
+  ,"hint":"What is done is done, so fetch a cloth."
+  },
+  {
+    "plain":"Every little helps"
+  ,"shift":14
+  ,"hint":"Small contributions add up."
+  },
+  {
+    "plain":"Bull in a china shop"
+  ,"shift":3
+  ,"hint":"Clumsiness among the crockery."
+  },
+  {
+    "plain":"Variety is the spice of life"
+  ,"shift":25
+  ,"hint":"A little change adds flavour."
+  },
+  {
+    "plain":"The sky is the limit"
+  ,"shift":12
+  ,"hint":"Look up: there is almost nothing to stop you."
+  },
+  {
+    "plain":"Once in a blue moon"
+  ,"shift":8
+  ,"hint":"A colourful way to say hardly ever."
+  },
+  {
+    "plain":"There is no place like home"
+  ,"shift":21
+  ,"hint":"A traveller's favourite thought."
+  },
+  {
+    "plain":"You can lead a horse to water but you cannot make it drink"
+  ,"shift":6
+  ,"hint":"A stubborn animal, and a long one to crack."
+  },
+  {
+    "plain":"Still waters run deep"
+  ,"shift":24
+  ,"hint":"Quiet people may surprise you."
+  },
+  {
+    "plain":"Food for thought"
+  ,"shift":18
+  ,"hint":"A meal for the mind."
+  },
+  {
+    "plain":"Bite off more than you can chew"
+  ,"shift":9
+  ,"hint":"Taking on too much, one mouthful at a time."
+  },
+  {
+    "plain":"There is no time like the present"
+  ,"shift":20
+  ,"hint":"Do it now."
+  },
+  {
+    "plain":"A bird in the hand is worth two in the bush"
+  ,"shift":16
+  ,"hint":"Be happy with what you have already caught."
+  },
+  {
+    "plain":"All good things must come to an end"
+  ,"shift":19
+  ,"hint":"Even this list has a last one."
   }
 ]
