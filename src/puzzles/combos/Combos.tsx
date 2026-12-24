@@ -1,36 +1,30 @@
-import { useState , useEffect , useRef , useMemo } from "react";
-
-import {
-	MAX_DURATION , OPERATORS ,
-	type Operator , type Tile , type Move ,
-	toTile , toBracket , combine , nearest , reform , solve , evaluate , criticise
-} from "./logic.ts";
+import { useState , useRef , useMemo } from "react";
 
 import Countdown from "../.common/Countdown.tsx";
-
 import Timer from "../.common/Timer.tsx";
-import {
-	initialTimerState ,
-	startTimer , stopTimer , togglePause , timeUsed ,
-} from "../.common/TimerLogic.ts";
 
-import { type GameProgress } from "../.common/api.shared.ts";
+import { type GameProgress , type Play } from "../.common/api.shared.ts";
+import type { CombosAPI , Operator } from "./types.shared.ts";
 
 import GameWrapper , { type GameProps } from "../.common/GameWrapper.tsx";
+import Odometer from "../.common/Odometer.tsx";
 import useProgress from "../.common/useProgress.ts";
 import useToast from "../.common/useToast.ts";
 
-import Odometer from "../.common/Odometer.tsx";
+import {
+	OPERATORS ,
+	type Tile ,
+	toTile , toBracket , combine , nearest , reform , solve , evaluate , criticise
+} from "./logic.ts";
 
 import { CONTROLLERS } from ":/media";
-
 import style from "./Combos.module.css";
 
 
 
 
 
-interface Progress extends GameProgress { log:Move[] }
+interface Progress extends GameProgress { log:CombosAPI["log"] }
 
 
 export default function Combos() {
@@ -38,20 +32,22 @@ export default function Combos() {
 }
 
 
-function GameCombos({ index , datum , until , found , delay }:GameProps<"combos">) {
+function GameCombos({ index , view , until , found , delay }:GameProps<CombosAPI["view"]>) {
 	// INITIATES
-	const fresh:Progress = { index , timer:initialTimerState , log:[] , fin:false , win:false };
+	const fresh:Progress = { index , timer:Timer.initial , log:[] , fin:false , win:false };
 	
 	const [revealed,setRevealed] = useState(false);
 	
 	const [held,setHeld] = useState<number|null>(null);
 	const [oprt,setOprt] = useState<Operator|null>(null);
 	
-	const [saved,setSaved] = useProgress<Progress>("combos",found,fresh);
+	const [saved,setSaved,judge] = useProgress<Progress,CombosAPI>("combos",found,fresh,view);
 	const progress:Progress = (saved.index === index)
 		? saved
 		: fresh
 	;
+	
+	const clock = Timer.useClock("combos",progress,setSaved,revealed);          // starts once the target has been revealed
 	
 	const [toast,showToast] = useToast();
 	
@@ -59,18 +55,18 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 	
 	
 	// MECHANICS
-	const solution = useMemo(() => solve(datum.target,datum.starters),[datum]);
+	const solution = useMemo(() => progress.fin ? solve(view.target,view.starters) : null,[progress.fin,view]);    // worked out here, once the game is over: the numbers aren't secret
 	
-	const { tiles , steps } = reform(datum.starters,progress.log);
+	const { tiles , steps } = reform(view.starters,progress.log);
 	
-	const starterTiles:Tile[] = datum.starters.map(toTile);
+	const starterTiles:Tile[] = view.starters.map(toTile);
 	const starterTilesLarge = starterTiles.filter(s => s.value>10);
 	const starterTilesSmall = starterTiles.filter(s => s.value<=10);
-	const bufferTiles:Tile[] = tiles.filter((t) => (t.id >= datum.starters.length));
+	const bufferTiles:Tile[] = tiles.filter((t) => (t.id >= view.starters.length));
 	
 	const heldTile = tiles.find((t) => held===t.id);
-
-	const expressions = tiles.filter((t) => t.id>=datum.starters.length);
+	
+	const expressions = tiles.filter((t) => t.id>=view.starters.length);
 	const formula = heldTile
 		? [oprt
 			? toBracket(heldTile,"left",oprt)
@@ -79,22 +75,18 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 		: expressions.map((t) => t.expr).join("  |  ")
 	;
 	const subtotal = heldTile
-		? (oprt || heldTile.id < datum.starters.length ? 0 : heldTile.value)   // a number you made, waiting for an operator
+		? (oprt || heldTile.id < view.starters.length ? 0 : heldTile.value)   // a number you made, waiting for an operator
 		: (expressions.length === 1 ? expressions[0].value : 0)
 	;
 	const scored = progress.fin
-		? (expressions.length ? nearest(expressions,datum.target) : 0)  // closest number the player made (null: made none)
+		? (expressions.length ? nearest(expressions,view.target) : 0)  // closest number the player made (null: made none)
 		: subtotal                                                      // during play: the live "=" box
 	;
 	
-	const { diff , cname , score } = evaluate(datum.target,scored);
+	const { diff , cname , score } = evaluate(view.target,scored);
 	
 	
 	// FUNCTIONS
-	useEffect(() => {       // update progress (after odometer)
-		if (!revealed || progress.timer.status != "idle" || progress.fin) return
-		setSaved({...progress,timer:startTimer(progress.timer)})
-	},[revealed,progress.fin,progress.timer.status])
 	
 	
 	function undo() {
@@ -112,16 +104,16 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 	function submit() {
 		setHeld(null);
 		setOprt(null);
-		finish( progress.log );
+		finish({ moves:progress.log });
 	}
 	
 	
-	function finish( log:Move[] ){
+	/** Hands the game to the Worker to judge: these moves, or word that the clock ran out. **/
+	function finish( move:Play<CombosAPI> ){
 		if (progress.fin || finishedRef.current) return
 		finishedRef.current = true;
 		
-		const final = reform(datum.starters,log).tiles.filter((t) => t.id >= datum.starters.length);    // numbers made, after the last move
-		setSaved({...progress,log,timer:stopTimer(progress.timer),fin:true,win:final.some((t) => t.value === datum.target)})
+		judge(move).catch(() => { finishedRef.current = false; });       // didn't get through: let the player submit again
 	}
 	
 	
@@ -153,7 +145,7 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 				return
 			}
 			
-			const nid = datum.starters.length + progress.log.length;      // the id the result will get
+			const nid = view.starters.length + progress.log.length;      // the id the result will get
 			const move = { a:held , op:oprt , b:id };
 			const result = combine(tiles,move,nid)
 			setHeld(null);
@@ -168,8 +160,9 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 			}
 			
 			const moves = [...progress.log,move];
-			if (result.tiles.some((t) => (t.value === datum.target))) {
-				finish(moves);
+			if (result.tiles.some((t) => (t.value === view.target))) {
+				setSaved({...progress,log:moves});      // shows the move straight away, while the Worker judges it
+				finish({ moves });
 			} else {
 				setSaved({...progress,log:moves})
 				setHeld(nid);      // the result starts selected, so you can carry on from it
@@ -187,7 +180,7 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 			<div className="board">
 				<span className={style.numTarget}>
 					<Odometer
-						text={datum.target.toString()}
+						text={view.target.toString()}
 						animateOn={progress.timer.status === "idle" && !progress.fin}
 						onDone={() => setRevealed(true)}
 					/>
@@ -200,10 +193,8 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 						Time remaining:
 						&nbsp;
 						<Timer
-							state={progress.timer}
-							duration={MAX_DURATION}
-							onTogglePause={() => setSaved({...progress,timer:togglePause(progress.timer)})}
-							onExpire={() => finish(progress.log)}
+							clock={clock}
+							onExpire={() => finish({ timeout:true })}
 						/>
 					</span>
 				</div>
@@ -341,13 +332,13 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 						=
 					</label>
 					<div className={!progress.fin
-							? style.total
-							: score === 10
-								? `${style.total} ${style.right}`
-								: score > 0
-									? `${style.total} ${style.kinda}`
-									: `${style.total} ${style.wrong}`
-						}
+						? style.total
+						: score === 10
+							? `${style.total} ${style.right}`
+							: score > 0
+								? `${style.total} ${style.kinda}`
+								: `${style.total} ${style.wrong}`
+					}
 					>
 						{progress.fin ? scored : (subtotal || null)}
 					</div>
@@ -372,7 +363,7 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 						<h2 className={cname}>
 							{progress.win
 								? "Solved!"
-								: timeUsed(progress.timer) != null && timeUsed(progress.timer) >= MAX_DURATION
+								: clock.expired
 									? "Time's up!"
 									: score === 7
 										? "Almost got it!"
@@ -393,7 +384,7 @@ function GameCombos({ index , datum , until , found , delay }:GameProps<"combos"
 								</li>
 							))}
 						</ul>
-						<p><b>{solution?.expr} = {datum.target}</b></p>
+						<p><b>{solution?.expr} = {view.target}</b></p>
 						
 						<Countdown until={until} delay={delay} />
 					</div>

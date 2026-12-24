@@ -1,35 +1,25 @@
-import { useState , useMemo , useRef , useEffect } from "react";
-
-import {
-	MAX_DURATION , MAX_GUESSES ,
-	encode , isCorrect ,
-} from "./logic.ts";
+import { useState , useRef } from "react";
 
 import Countdown from "../.common/Countdown.tsx";
-
 import Timer from "../.common/Timer.tsx";
-import {
-	initialTimerState ,
-	startTimer , stopTimer , togglePause , timeUsed ,
-} from "../.common/TimerLogic.ts";
 
 import { type GameProgress } from "../.common/api.shared.ts";
+import { type DecypherAPI } from "./types.shared.ts";
 
 import GameWrapper , { type GameProps } from "../.common/GameWrapper.tsx";
+import Odometer from "../.common/Odometer.tsx";
 import useProgress from "../.common/useProgress.ts";
 
-import Odometer from "../.common/Odometer.tsx";
 import CipherWheel from "./CipherWheel.tsx";
 
 import { CONTROLLERS } from ":/media";
-
 import style from "./Decypher.module.css";
 
 
 
 
 
-interface Progress extends GameProgress { log:string[] }
+interface Progress extends GameProgress { log:DecypherAPI["log"] }
 
 
 export default function Decypher() {
@@ -37,61 +27,43 @@ export default function Decypher() {
 }
 
 
-function GameDecypher({ index , datum , until , found , delay }:GameProps<"decypher">) {
+function GameDecypher({ index , view:shown , until , found , delay }:GameProps<DecypherAPI["view"]>) {
 	// INITIATES
-	const fresh:Progress = { index , timer:initialTimerState , log:[] , fin:false , win:false };
+	const fresh:Progress = { index , timer:Timer.initial , log:[] , fin:false , win:false };
 	
 	const [revealed,setRevealed] = useState(false);
+	const [sending,setSending] = useState(false);          // a guess is with the Worker, waiting to be judged
 	
 	const [input,setInput] = useState("");
-	const [saved,setSaved] = useProgress<Progress>("decypher",found,fresh);
+	const [saved,setSaved,judge,view] = useProgress<Progress,DecypherAPI>("decypher",found,fresh,shown);
 	
 	const progress:Progress = (saved.index === index)
 		? saved
 		: fresh
 	;
 	
-	const guesses_remaining = MAX_GUESSES - progress.log.length;
+	const guesses_remaining = view.guesses - progress.log.length;
+	
+	const clock = Timer.useClock("decypher",progress,setSaved,revealed);        // starts once the phrase has been revealed
 	
 	const inputRef = useRef<HTMLInputElement>(null);
-	const finishedRef = useRef(false);
-	
-	
-	// MECHANICS
-	const cipherText = useMemo(() => encode(datum.plain,datum.shift),[datum]);
 	
 	
 	// FUNCTIONS
-	useEffect(() => {       // update progress (after odometer)
-		if (!revealed || progress.timer.status != "idle" || progress.fin) return
-		setSaved({...progress,timer:startTimer(progress.timer)})
-	},[revealed,progress.fin,progress.timer.status])
 	
-	
-	function finish( log:string[] , win:boolean ){
-		if (progress.fin || finishedRef.current) return
-		finishedRef.current = true;
-		
-		setSaved({index,timer:stopTimer(progress.timer),log,fin:true,win})
-	}
 	
 	function submit( event:React.SyntheticEvent ) {
 		event.preventDefault();
-		if (progress.fin || input.trim() === "") return
+		if (progress.fin || sending || input.trim() === "") return
 		
-		const log = [...progress.log , input.trim().toUpperCase()];
-		const win = isCorrect(input,datum.plain);
-		
-		if (win || log.length >= MAX_GUESSES) {
-			finish(log,win)
-		} else {
-			setSaved({...progress,log:log})
-		}
-		
-		setInput("");
-		if (!progress.fin) {
-			inputRef.current?.focus();
-		}
+		setSending(true);
+		judge({ guess:input })
+			.then(() => setInput(""))                       // a guess that didn't get through stays in the box, to send again
+			.catch(() => {})
+			.finally(() => {
+				setSending(false);
+				inputRef.current?.focus();
+			});
 	}
 	
 	return (
@@ -103,7 +75,7 @@ function GameDecypher({ index , datum , until , found , delay }:GameProps<"decyp
 			<div className="board">
 				<span className={style.cipherText}>
 					<Odometer
-						text={cipherText}
+						text={view.cipher}
 						duration={1750}
 						animateOn={progress.timer.status === "idle" && !progress.fin}
 						onDone={() => setRevealed(true)}
@@ -117,10 +89,8 @@ function GameDecypher({ index , datum , until , found , delay }:GameProps<"decyp
 						Time remaining:
 						&nbsp;
 						<Timer
-							state={progress.timer}
-							duration={MAX_DURATION}
-							onTogglePause={() => setSaved({...progress,timer:togglePause(progress.timer)})}
-							onExpire={() => finish(progress.log,false)}
+							clock={clock}
+							onExpire={() => judge({ timeout:true }).catch(() => {})}
 						/>
 					</span>
 					<span className="fright">
@@ -147,7 +117,7 @@ function GameDecypher({ index , datum , until , found , delay }:GameProps<"decyp
 					<button
 						className={style.submit}
 						type="submit"
-						disabled={progress.fin}
+						disabled={progress.fin || sending}
 					>
 						<img src={progress.fin ? CONTROLLERS["submit-dimgrey"] : CONTROLLERS["submit-space"]}/>
 					</button>
@@ -156,7 +126,8 @@ function GameDecypher({ index , datum , until , found , delay }:GameProps<"decyp
 				{progress.log.length > 0 && (
 					<ul className={style.guesses}>
 						{progress.log.map((g,i) => (                             // reversed so latest guess is highest
-							<li key={i} className={isCorrect(g,datum.plain) ? "right" : "wrong"}>
+							<li key={i} className={progress.win && i === progress.log.length-1 ? "right" : "wrong"}>
+								{/* a right guess ends the game, so only the last guess can be right */}
 								{g}
 							</li>
 						))}
@@ -168,14 +139,14 @@ function GameDecypher({ index , datum , until , found , delay }:GameProps<"decyp
 						<h2 className={progress.win ? "right" : "wrong"}>
 							{progress.win
 								? "Solved!"
-								: timeUsed(progress.timer) != null && timeUsed(progress.timer) >= MAX_DURATION
+								: clock.expired
 									? "Time's up!"
 									: "Not quite right!"
 							}
 						</h2>
 						
 						<p>
-							The answer is: <b>{datum.plain.toUpperCase()}</b>
+							The answer is: <b>{view.solution?.toUpperCase()}</b>
 						</p>
 						
 						<Countdown until={until} delay={delay} />

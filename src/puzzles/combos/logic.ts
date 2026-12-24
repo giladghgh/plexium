@@ -1,19 +1,17 @@
-import { METAS } from "../meta.ts";
+import type { Operator , Move } from "./types.shared.ts";
 
 
 
 
-export const MAX_DURATION = METAS.combos.duration;          // 5 minutes
 
-export type Operator = "+" | "-" | "×" | "÷";
 export const OPERATORS = ["+","-","×","÷"] as Operator[];
 
 export interface Tile { id:number ; value:number ; expr:string ; prec:number };
-export interface Move { a:number ; op:Operator ; b:number };
 export interface Step { text:string ; value:number };
-export interface Solution { value:number ; expr:string ; steps:string[] };
 
 export type Illegal = "idempotent" | "negative" | "zero" | "fraction" | "missing";
+
+export interface Solution { value:number ; expr:string ; steps:string[] };
 
 export type Applied = { ok:true ; value:number } | { ok:false ; reason:Illegal };
 export type Combined =

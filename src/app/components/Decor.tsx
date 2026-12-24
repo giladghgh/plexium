@@ -1,5 +1,7 @@
 import { useEffect , useRef , type CSSProperties } from "react";
 
+import { type Flash } from ":/puzzles/meta.ts";
+
 import { FLASH } from ":/media";
 
 
@@ -25,18 +27,6 @@ const TILT    = 0;          // pull back towards the flash's set angle (per s²)
 
 // one vector of movement: position, velocity, and force
 type Axis = { p:number , v:number , f:number };
-
-type Flash = {
-	name     : string,
-	size     : number,
-	side     : "left" | "right",
-	top      : number,
-	offset?  : number,
-	angle?   : number,
-	opacity? : number,
-	blur?    : number,
-};
-
 
 // random number from a bell curve around 0 (mostly between -2 and 2)
 function gauss() {
@@ -65,7 +55,7 @@ function wall(a:Axis , min:number , max:number) {
 }
 
 
-export default function Decor({ flash }:{ flash:Flash[] }) {
+export default function Decor({ flash }:{ flash:readonly Flash[] }) {
 	const box = useRef<HTMLDivElement>(null);
 	const imgs = useRef<(HTMLImageElement | null)[]>([]);
 	const latest = useRef(flash);

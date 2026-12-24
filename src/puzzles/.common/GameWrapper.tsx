@@ -2,7 +2,7 @@ import { type ComponentType } from "react";
 
 import { type idPuzzle } from "../meta.ts";
 
-import type { GameMetadata , Datums } from "../.common/api.shared.ts";
+import { type GameMetadata } from "../.common/api.shared.ts";
 
 import useAPI from "./useAPI.ts";
 
@@ -10,12 +10,12 @@ import useAPI from "./useAPI.ts";
 
 
 
-export interface Payload<D> { index:number ; now:number ; until:number ; datum:D ; found:unknown }
-export interface GameProps<P extends idPuzzle> { index:number ; datum:Datums[P] ; until:number ; delay:number ; found:unknown }
+/** V: what the puzzle shows of a game (its API's view, e.g. DecypherAPI["view"]) **/
+export interface GameProps<V> { index:number ; view:V ; until:number ; delay:number ; found:unknown }
 
 
-export default function GameWrapper<P extends idPuzzle>({ puzzle , Game }:{ puzzle:P ; Game:ComponentType<GameProps<P>> }) {
-	const api = useAPI<GameMetadata<P>>(`/api/puzzle/${puzzle}`);
+export default function GameWrapper<V>({ puzzle , Game }:{ puzzle:idPuzzle ; Game:ComponentType<GameProps<V>> }) {
+	const api = useAPI<GameMetadata<V>>(`/api/puzzle/${puzzle}`);
 	
 	switch (api.status) {
 		case "loading":
@@ -25,7 +25,7 @@ export default function GameWrapper<P extends idPuzzle>({ puzzle , Game }:{ puzz
 		case "ready":
 			return <Game
 				index={api.data.index}
-				datum={api.data.datum}
+				view={api.data.view}
 				until={api.data.until}
 				found={api.data.found}
 				delay={api.delay}

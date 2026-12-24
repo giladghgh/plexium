@@ -3,6 +3,8 @@ import { Link , useLocation , useNavigate , useParams } from "react-router-dom";
 
 import { getPuzzle } from "../puzzles/registry.ts";
 
+import Decor from "./components/Decor.tsx";
+
 
 
 
@@ -13,7 +15,7 @@ export default function PlayPage() {
 	const navigate = useNavigate();
 	
 	const from = (location.state as { from?:string } | null)?.from;
-	const back = from ?? "/latest";                                    // opened directly: fall back to Latest
+	const back = from ?? "/";           // opened directly: fall back to Home
 	
 	const puzzle = id
 		? getPuzzle(id)
@@ -22,26 +24,18 @@ export default function PlayPage() {
 	
 	if (!puzzle) {
 		return (
-			<>
-				{/*<Decor flash={[*/}
-				{/*	{ name:"questionmark2" , size:10 , side:"left" , top:55 , offset:5 },*/}
-				{/*	{ name:"questionmark2" , size:8 , side:"right" , top:15 , offset:1 , angle:35 },*/}
-				{/*	{ name:"questionmark1" , size:4 , side:"right" , top:80 , offset:15 , angle:-655 },*/}
-				{/*	{ name:"questionmark2" , size:3 , side:"left" , top:8 , offset:11 , angle:-10 },*/}
-				{/*	{ name:"questionmark1" , size:3 , side:"left" , top:40 , offset:40 , angle:-35 },*/}
-				{/*]} />*/}
-				
-				<section>
-					<h1 className="title">Hmm, that puzzle doesn't seem to exist.</h1>
-					<Link to="/" className="link">← Let's go home.</Link>
-				</section>
-			</>
+			<section>
+				<h1 className="title">Hmm, that puzzle doesn't seem to exist.</h1>
+				<Link to="/" className="link">← Let's go home.</Link>
+			</section>
 		)
 	}
 	
 	const { Component } = puzzle
 	return (
 		<>
+			{puzzle.flash && <Decor key={puzzle.id} flash={puzzle.flash}/>}
+			
 			{/* allows view transition */}
 			<div className="trans-surface" style={{viewTransitionName:`puzzlecard-${puzzle.id}`}} />
 			
