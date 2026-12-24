@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { Link , useLocation , useNavigate , useParams } from "react-router-dom";
 
-import { getPuzzle } from "../../puzzles/registry.ts";
+import { getPuzzle } from "../puzzles/registry.ts";
 
 
 

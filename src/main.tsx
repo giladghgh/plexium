@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { createBrowserRouter , RouterProvider , Link , type RouteObject } from "react-router-dom";
 
 import App from "./app/App.tsx";
-import PlayPage from "./app/pages/PlayPage.tsx";
+import PlayPage from "./app/PlayPage.tsx";
 
 import Decor from "./app/components/Decor.tsx";
 
