@@ -69,7 +69,7 @@
 	&:hover {
 		border-color: var(--accent);
 		box-shadow: var(--shadow-hover);
-		transition-duration: 0.1s;
+		transition-duration: 0.15s;
 	}
 	
 	&:active {

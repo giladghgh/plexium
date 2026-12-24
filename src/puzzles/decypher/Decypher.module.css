@@ -48,7 +48,7 @@
 	cursor: grab;
 	touch-action: pan-y;                        /* sideways swipes slide the strip, vertical ones still scroll the page */
 	user-select: none;
-	transition: 0.15s cubic-bezier(0.75,0,1,1), --shift 0.2s ease-out;
+	transition: 0.15s cubic-bezier(0.2,0.8,0.2,1), --shift 0.2s ease-out;
 	
 	&:hover,
 	.locked:has(.strip:hover) & {               /* when locked, both strips react as one */
