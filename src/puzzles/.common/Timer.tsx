@@ -1,6 +1,6 @@
 import { useState , useEffect } from "react";
 
-import { type TimerState , isRunning , displayTimer , timeLeft } from "./TimerLogic.ts";
+import { type TimerState , isRunning , displayTime , timeLeft } from "./TimerLogic.ts";
 
 import { CONTROLLERS } from ":/media";
 
@@ -48,7 +48,7 @@ export default function Timer( {state,duration,onTogglePause,onExpire}:TimerInfo
 	return (
 		<>
 			<span className={remaining <= 30_000 ? state.status === "paused" ? "timer mutest" : "timer wrong" : "timer"}>
-				{displayTimer(remaining)}
+				{displayTime(remaining)}
 			</span>
 			&nbsp;
 			<div className="tooltipper">

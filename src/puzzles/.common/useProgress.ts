@@ -1,15 +1,19 @@
 import { useState , useEffect , useRef } from "react";
 
+import { type GameProgress } from "./api.shared.ts";
+import { restart } from "./TimerLogic.ts";
+
 import { type idPuzzle } from "../meta.ts";
 
 
 
 
 
-export default function useProgress<T extends { index:number }>( puzzle:idPuzzle , found:unknown , fresh:T ) {
-	const [value,setValue] = useState<T>(
-		() => (found as T|null) ?? fresh
-	);
+export default function useProgress<T extends GameProgress>( puzzle:idPuzzle , found:unknown , fresh:T ) {
+	const [value,setValue] = useState<T>(() => {
+		const saved = found as T|null;
+		return saved ? { ...saved , timer:restart(saved.timer) } : fresh      // the server's clock, carried on from this device's clock
+	});
 	
 	const lastSaved = useRef(JSON.stringify(value));
 	

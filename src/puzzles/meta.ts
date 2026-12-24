@@ -5,6 +5,7 @@ export interface PuzzleMeta {
 	title: string
 	brief: string
 	frequency: Frequency
+	duration: number
 }
 
 
@@ -14,17 +15,20 @@ export const METAS = {
 		title: "Verbatim",
 		brief: "Guess the secret word using letter clues.",
 		frequency: "daily",
+		duration: 1 * 60_000,
 	},
 	// letterstorm: { ... },
 	combos: {
 		title: "Combos",
 		brief: "Reach the target number by combining the starter numbers.",
 		frequency: "weekly",
+		duration: 2 * 60_000,
 	},
 	decypher: {
 		title: "Decypher",
 		brief: "Crack the Caesar-encrypted phrase.",
 		frequency: "monthly",
+		duration: 3 * 60_000,
 	},
 } as const satisfies Record<string,PuzzleMeta>
 

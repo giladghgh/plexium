@@ -39,7 +39,7 @@ export interface GameProgress {
 }
 
 // used by puzzlecards
-export type GameProgressSummary = Partial<Record<idPuzzle,Pick<GameProgress,"fin"|"win">>>
+export type GameProgressSummary = Partial<Record<idPuzzle,Pick<GameProgress,"fin"|"win"|"timer">>>
 
 /** Metadata about a specific game (i.e. one instance of a puzzle) **/
 export interface GameMetadata<P extends idPuzzle> {

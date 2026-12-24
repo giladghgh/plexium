@@ -8,6 +8,25 @@ export type TimerState =
 export const initialTimerState: TimerState = {status:"idle"};
 
 
+
+/**
+ *  A running clock's `started` only means something on the machine that set it, so between
+ *  the server and the browser it travels as the time used so far, and is restarted on arrival.
+ **/
+export function snapshot( TS:TimerState ):TimerState {
+	return TS.status === "running"
+		? { status:"running" , started:Date.now() , elapsed:timeUsed(TS) }
+		: TS
+}
+
+/** Restarts a running clock that arrived from another machine (see snapshot) on this machine's clock. **/
+export function restart( TS:TimerState ):TimerState {
+	return TS.status === "running"
+		? { ...TS , started:Date.now() }
+		: TS
+}
+
+
 export function isRunning( TS:TimerState ):boolean {
 	return TS.status == "running"
 }
@@ -61,7 +80,7 @@ export function stopTimer( TS:TimerState ):TimerState {
 
 
 /** Displays milliseconds in mm:ss format **/
-export function displayTimer( ms:number ):string {
+export function displayTime( ms:number ):string {
 	const total = Math.max(0,Math.ceil(ms/1000))
 	
 	const m = String(Math.floor((total%3600)/60)).padStart(2,"0")

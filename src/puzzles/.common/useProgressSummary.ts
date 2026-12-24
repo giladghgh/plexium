@@ -2,6 +2,8 @@ import { useEffect , useState } from "react";
 
 import { type GameProgressSummary } from ":/puzzles/.common/api.shared.ts";
 
+import { restart } from ":/puzzles/.common/TimerLogic.ts";
+
 
 
 
@@ -13,7 +15,9 @@ export default function useProgressSummary():GameProgressSummary | undefined {
 	useEffect(() => {
 		const load = () => fetch("/api/progress")
 			.then((r) => r.ok ? r.json() : {})
-			.then(setSummary)
+			.then((games:GameProgressSummary) => setSummary(Object.fromEntries(
+				Object.entries(games).map(([id,game]) => [id , game && { ...game , timer:restart(game.timer) }])      // carry each clock on from this device's clock
+			)))
 			.catch(() => setSummary({}));           // offline or API down: show the cards as unplayed rather than blank forever
 		
 		load();

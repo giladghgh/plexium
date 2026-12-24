@@ -88,12 +88,18 @@
 /* puzzlecard with game started (finished or not) */
 .puzzlecard:is(.done,.started) {
 	--fold: 1.5rem;
-	--flap: color-mix(in srgb, var(--accent) 40%, var(--plaque));          /* in progress */
+	--flap: color-mix(in srgb, var(--accent) 40%, var(--plaque));       /* in progress */
 	position: relative;
 	box-shadow: none;
-	clip-path: polygon(var(--fold) 0, 100% 0, 100% 100%, 0 100%, 0 var(--fold));
 	transition-property: all, --fold;
 	transition-duration: 0.1s, 0.1s;
+	clip-path: polygon(                             /* clips top-left corner and widens 1px for border */
+		var(--fold) -1px,
+		calc(100% + 1px) -1px,
+		calc(100% + 1px) calc(100% + 1px),
+		-1px calc(100% + 1px),
+		-1px var(--fold)
+	);
 	
 	/* the folded-down corner: a triangle mirroring the piece cut away */
 	&::before {
@@ -110,7 +116,7 @@
 	}
 	
 	&:hover {
-		--fold: 2.25rem;
+		--fold: 2rem;
 		border-color: var(--accent);
 		box-shadow: var(--shadow-hover);
 		transition-duration: 0.1s;
@@ -119,6 +125,7 @@
 
 /* puzzlecard with game finished: dimmed, with a countdown to the next puzzle */
 .puzzlecard.done {
+	--fold: 2rem;
 	--flap: color-mix(in srgb, var(--wrong) 35%, var(--plaque));           /* failed */
 	filter: brightness(0.75) saturate(0.75);
 	
@@ -127,6 +134,7 @@
 	}
 	
 	&:hover {
+		--fold: 2.5rem;
 		border-color: rgb(from dimgrey r g b / 0.35);                      /* same as .potentialcard */
 		box-shadow: var(--shadow-hover);
 		transition-duration: 0.1s;

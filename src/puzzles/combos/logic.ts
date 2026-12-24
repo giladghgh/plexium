@@ -1,4 +1,9 @@
-export const MAX_DURATION = 5 * 60_000;        // 5 minutes
+import { METAS } from "../meta.ts";
+
+
+
+
+export const MAX_DURATION = METAS.combos.duration;          // 5 minutes
 
 export type Operator = "+" | "-" | "×" | "÷";
 export const OPERATORS = ["+","-","×","÷"] as Operator[];

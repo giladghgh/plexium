@@ -122,11 +122,18 @@
 	padding: 1rem;
 	width: 100%;
 	caret-color: var(--fg);
+	transition-duration: 0.15s;
 	
 	&:focus {
 		outline: none;
-		border: var(--border-plaque);
-		box-shadow: var(--shadow-click);
+		border-color: var(--accent);
+		box-shadow: var(--shadow-hover);
+		transition-duration: 0.15s;
+	}
+	
+	&:hover {
+		border-color: var(--accent);
+		box-shadow: var(--shadow-hover);
 		transition-duration: 0.1s;
 	}
 	

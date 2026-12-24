@@ -2,6 +2,10 @@ import { PUZZLE_IDS , METAS , isPuzzleId , type Frequency , type idPuzzle } from
 
 import { msToReset } from "../src/puzzles/.common/CountdownLogic.ts";
 import {
+	type TimerState , initialTimerState ,
+	togglePause , stopTimer , timeUsed , snapshot ,
+} from "../src/puzzles/.common/TimerLogic.ts";
+import {
 	iterantDay , iterantWeek , iterantMonth ,
 	today , pick ,
 } from "../src/puzzles/.common/iteration.shared.ts";
@@ -81,17 +85,64 @@ function withPlayer( response:Response , player:Player ):Response {
 
 
 
+// ─── TIMING ───────────────────────────────────────────────────────────────
+
+const ALLOW = 3_000;            // most time a player can have the puzzle before its clock starts (covers the reveal animation)
+const GRACE = 2_000;            // how late a finishing move can reach the server and still count
+
+/** A game as stored: what the browser saved, plus when this server first handed the puzzle over. **/
+interface Saved extends GameProgress { served:number }
+
+
+/** A game nobody has played yet, created when its puzzle is first served. **/
+function fresh( index:number ):Saved {
+	return { index , timer:initialTimerState , log:[] , fin:false , win:false , served:Date.now() }    // every game's log starts as an empty list
+}
+
+/** Moves the stored clock to the status the browser asks for, at the server's time. Only the status is trusted, never the browser's times. **/
+function clockTo( game:Saved , status:TimerState["status"] ):TimerState {
+	const timer:TimerState = game.timer.status === "idle" && status !== "idle"
+		? { status:"running" , started:Math.min(Date.now() , game.served + ALLOW) , elapsed:0 }
+		: game.timer;
+	
+	switch (status) {
+		case "running": return timer.status === "paused" ? togglePause(timer) : timer
+		case "paused":  return timer.status === "running" ? togglePause(timer) : timer
+		case "stopped": return stopTimer(timer)
+		case "idle":    return timer
+	}
+}
+
+/** Ends a game whose clock ran out while nobody finished it. **/
+function settle( game:Saved , duration:number ):Saved {
+	return !game.fin && timeUsed(game.timer) >= duration + GRACE
+		? { ...game , timer:{ status:"stopped" , elapsed:duration } , fin:true , win:false }
+		: game
+}
+
+/** What the browser gets: no server-only fields, and time used so far. **/
+function forClient( { index , timer , log , fin , win }:Saved ):GameProgress {
+	return { index , timer:snapshot(timer) , log , fin , win }
+}
+
+
+
 // ─── DATABASE ───────────────────────────────────────────────────────────────
 
-async function loadProgress( env:Env , player:string , puzzle:string , index:number ):Promise<GameProgress|null> {
+function parse( state:string ):Saved {
+	const game = JSON.parse(state);
+	return { ...game , served:game.served ?? Date.now() }      // saved before served was recorded
+}
+
+async function loadProgress( env:Env , player:string , puzzle:string , index:number ):Promise<Saved|null> {
 	const row = await env.DB
 		.prepare("SELECT state FROM progress WHERE player = ? AND puzzle = ? AND iteration = ?")
 		.bind(player,puzzle,index)
 		.first<{ state:string }>();
-	return row ? JSON.parse(row.state) : null
+	return row ? parse(row.state) : null
 }
 
-async function saveProgress( env:Env , player:string , puzzle:string , index:number , state:unknown ):Promise<void> {
+async function saveProgress( env:Env , player:string , puzzle:string , index:number , state:Saved ):Promise<void> {
 	await env.DB
 		.prepare(`
             INSERT INTO progress (player,puzzle,iteration,state,updated)
@@ -114,18 +165,26 @@ async function fetchPuzzle( request:Request , env:Env , player:Player , puzzle:s
 	const P = PUZZLES[puzzle];
 	const C = clock(P.frequency);
 	
-	// GET /api/puzzle/<id>             →  current puzzle + read this player's saved progress
-	if (request.method === "GET" && !action) {
-		const found = await loadProgress(env,player.id,puzzle,C.index);
-		return reply({ ...C , datum:pick<Datums[idPuzzle]>(P.datum,C.index) , found } satisfies GameMetadata<idPuzzle>)
-	}
+	const { duration } = METAS[puzzle];
 	
+	// GET /api/puzzle/<id>             →  current puzzle + this player's game (created now if it's their first visit)
+	if (request.method === "GET" && !action) {
+		const stored = await loadProgress(env,player.id,puzzle,C.index);
+		const game = stored ? settle(stored,duration) : fresh(C.index);
+		if (game !== stored) await saveProgress(env,player.id,puzzle,C.index,game);         // first visit, or ran out while away
+		
+		return reply({
+			...C,
+			datum:pick<Datums[idPuzzle]>(P.datum,C.index),
+			found:forClient(game)
+		} satisfies GameMetadata<idPuzzle>)
+	}
 	// POST /api/puzzle/<id>/progress   →  save this player's progress
 	if (request.method === "POST" && action === "progress") {
 		const text = await request.text();
 		if (text.length > 10_000) return reply({ error:"Too large" },413)
 		
-		let state:{ index?:unknown } | null;
+		let state:GameProgress | null;
 		try {
 			state = JSON.parse(text);
 		} catch {
@@ -133,8 +192,18 @@ async function fetchPuzzle( request:Request , env:Env , player:Player , puzzle:s
 		}
 		
 		if (state?.index !== C.index) return reply({ error:"Stale puzzle" },409)    // e.g. a tab left open past reiteration
+		if (typeof state.fin !== "boolean" || typeof state.win !== "boolean" || !["idle","running","paused","stopped"].includes(state.timer?.status)) {
+			return reply({ error:"Invalid progress" },400)
+		}
 		
-		await saveProgress(env,player.id,puzzle,C.index,state);
+		const stored = await loadProgress(env,player.id,puzzle,C.index);
+		if (!stored) return reply({ error:"Puzzle never served" },409)                 // games are created by GET
+		if (stored.fin) return reply({ error:"Already finished" },409)
+		
+		const timer = clockTo(stored , state.fin ? "stopped" : state.timer.status);
+		const late = timeUsed(timer) > duration + GRACE;
+		
+		await saveProgress(env,player.id,puzzle,C.index,settle({ ...state , timer , win:state.win && !late , served:stored.served },duration));
 		return reply({ ok:true } satisfies SaveProgressResponse)
 	}
 	
@@ -153,9 +222,9 @@ async function fetchProgress( request:Request , env:Env , player:Player ):Promis
 		.bind(player.id , ...games.flatMap((g) => [g.puzzle , g.index]))
 		.all<{ puzzle:idPuzzle ; state:string }>();
 	
-	return reply(Object.fromEntries(results.map((row) => {
-		const { fin , win } = JSON.parse(row.state) as GameProgress;
-		return [row.puzzle , { fin , win }]
+	return reply(Object.fromEntries(results.flatMap((row) => {
+		const { fin , win , timer } = forClient(settle(parse(row.state),METAS[row.puzzle].duration));
+		return timer.status === "idle" ? [] : [[row.puzzle , { fin , win , timer }]]        // opened but not started: still shown as unplayed
 	})) satisfies GameProgressSummary)
 }
 

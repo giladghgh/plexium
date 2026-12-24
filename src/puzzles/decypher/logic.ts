@@ -1,4 +1,10 @@
-export const MAX_DURATION = 3 * 60_000;        // 3 minutes
+import { METAS } from "../meta.ts";
+
+
+
+
+
+export const MAX_DURATION = METAS.decypher.duration;        // 3 minutes
 export const MAX_GUESSES = 3;
 
 
